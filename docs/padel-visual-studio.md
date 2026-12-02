@@ -13,7 +13,7 @@ Scope: the existing Padel collection and general inquiry only. No dependency or 
 | FACTORY_CAPABILITY_BENTO | Refer to the existing homepage evidence section; standalone component deferred. |
 | THREE_DIMENSIONAL_PRODUCT_VIEWER | Deferred. Use current PadelImageGallery where multi-view photos suffice; do not introduce WebGL without a suitable approved asset. |
 | AI_AGENT_NETWORK / CEO_DATA_VISUALIZATION | Private workspace only; not installed on the public site. No approved data adapter or metrics assumed. |
-| RFQ_PREFILL_BRIDGE | Existing product context query, plus one-time same-tab session transfer to the pre-existing editable Message field. No submit handler, API or persistence changes. |
+| RFQ_PREFILL_BRIDGE | Existing product context query, plus 15-minute same-tab draft recovery with one automatic insertion and explicit append to existing text to the pre-existing editable Message field. No submit handler, API or persistence changes. |
 
 Public source references: /about-us, /#factory-development-proof, /quality-inspection-guide, /padel-bags/custom-60l-padel-racket-duffel.
 
