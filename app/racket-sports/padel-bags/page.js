@@ -1,3 +1,4 @@
+import PadelVisualStudio from "../../../components/PadelVisualStudio";
 import Image from "next/image";
 import Link from "next/link";
 import SiteFooter from "../../../components/SiteFooter";
@@ -406,6 +407,8 @@ export default function PadelBagsLandingPage() {
             ))}
           </div>
         </section>
+
+        <PadelVisualStudio />
 
         <section className={`${styles.section} ${styles.relatedSection}`}>
           <p className={styles.sectionLabel}>Continue your research</p>

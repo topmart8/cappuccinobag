@@ -1,3 +1,4 @@
+import PadelSpecRfqBridge from "../components/PadelSpecRfqBridge";
 import fs from "node:fs";
 import path from "node:path";
 import Script from "next/script";
@@ -573,6 +574,7 @@ export async function StaticSitePage({ params }) {
         />
       ))}
       <div dangerouslySetInnerHTML={{ __html: html }} />
+      {slug.length === 1 && slug[0] === "inquiry" ? <PadelSpecRfqBridge /> : null}
       <Script src="/site/assets/script.js" strategy="afterInteractive" />
     </>
   );
