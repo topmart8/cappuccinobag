@@ -46,14 +46,13 @@ test("RFQ auto-prefills once, offers recovery on reload and expires", () => {
   assert.equal(readSpecDraft({getItem(){throw Error("blocked")}}, now), null);
 });
 
-test("An edited or removed block requires a new explicit confirmation; existing text is kept verbatim", () => {
+test("Edited blocks cannot be duplicated; removed blocks require explicit confirmation", () => {
   const fresh = store({created: now, options, applied: true});
   const edited = "Buyer notes.\n\n" + buildSpecBrief(options).replace("300 pieces", "500 pieces");
-  assert.equal(insertSpecDraft(fresh, edited, true, now).status, "confirm");
+  assert.equal(insertSpecDraft(fresh, edited, true, now).status, "edited");
   assert.equal(insertSpecDraft(fresh, "", true, now).status, "confirm");
   const secondClick = insertSpecDraft(fresh, edited, true, now, true);
-  assert.equal(secondClick.status, "inserted");
-  assert.ok(secondClick.text.startsWith(edited + "\n\n"));
+  assert.equal(secondClick.status, "edited");
   assert.equal(insertSpecDraft(fresh, "", true, now, true).text, buildSpecBrief(options));
   assert.equal(insertSpecDraft(fresh, "", true, now + 900000, true).status, "expired");
 });
@@ -73,4 +72,25 @@ test("Extended buyer options describe targets rather than tested specifications"
   const text = buildSpecBrief(selected);
   for (const value of Object.values(selected)) assert.ok(text.includes(value));
   assert.match(text, /requested, not confirmed/);
+});
+
+
+test("Phase 04 custom targets validate and serialize as buyer requests", () => {
+  const custom = {...options, Capacity:"Custom capacity", capacityLitres:"46.5", "Racket count":"Custom racket count", racketQuantity:"5"};
+  const text = buildSpecBrief(custom);
+  assert.match(text, /Capacity: 46\.5 L target/);
+  assert.match(text, /Racket count: 5 target/);
+  for (const value of ["", "0", "1e2", "42.12", "1000", "<script>"]) assert.equal(buildSpecBrief({...custom,capacityLitres:value}),null);
+  for (const value of ["", "0", "1.5", "1e2", "1000"]) assert.equal(buildSpecBrief({...custom,racketQuantity:value}),null);
+  assert.match(buildSpecBrief({...options,quantity:"2000", Capacity:"60 L target", Material:"Premium PU (material and finish to review)"}), /2000 pieces[\s\S]*60 L target[\s\S]*Premium PU/);
+});
+test("Phase 03 drafts remain readable across a Phase 04 preview update", () => {
+  const old = {...options, Capacity:"Full-size 55–65 L target", Material:"Coated fabric", "Racket count":"4 or more (fit to review)"};
+  assert.match(readSpecDraft(store({created:now, options:old}), now).brief, /Coated fabric/);
+});
+test("Even whitespace-only input is never replaced by automatic prefill", () => {
+  const existing = " \n";
+  const fresh = store({created:now, options});
+  assert.equal(insertSpecDraft(fresh,existing,false,now).status,"retained");
+  assert.ok(insertSpecDraft(fresh,existing,true,now).text.startsWith(existing+"\n\n"));
 });

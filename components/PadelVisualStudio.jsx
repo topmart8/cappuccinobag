@@ -3,24 +3,43 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { BRIDGE_KEY, RFQ_HREF, MOQ, buildSpecBrief, countVisualEvent, fields, styleLabels, styleOptions } from "../lib/padel-spec-brief.mjs";
+import { BRIDGE_KEY, RFQ_HREF, MOQ, QUANTITY_PRESETS, buildSpecBrief, countVisualEvent, fields, styleLabels, styleOptions } from "../lib/padel-spec-brief.mjs";
 import s from "./PadelVisualStudio.module.css";
 
 const markets = [
-  ["Guangzhou", "Manufacturing base", "Review materials, sampling, construction and export-ready packing with the Guangzhou team.", 407, 96],
-  ["Europe", "Buyer reference region", "S001 is presented for European padel brands. Confirm destination, packaging and freight scope for your project.", 262, 73],
-  ["Other markets", "Destination review", "Share your destination with the buying brief so the team can review export-ready packing. No route or shipping rate is implied.", 143, 109],
+  ["Guangzhou", "Manufacturing base", "Review materials, sampling, construction and export-ready packing with the Guangzhou team.", 407.2, 92.1],
+  ["Europe", "Buyer reference region", "S001 is presented for European padel brands. Confirm destination, packaging and freight scope for your project.", 263.9, 50.8],
+  ["Other destinations", "Destination review", "Share the destination in your buying brief so the team can review packing and freight scope. This is not a delivery commitment."],
 ];
+const factoryPhotos = {
+  panels: ["panel-preparation", 1920, 864, "Cappuccino workshop: fabric panels and preparation worktables"],
+  sewing: ["sewing-production", 1920, 864, "Cappuccino workshop: sewing machines and component bins"],
+  aisle: ["production-aisle", 900, 1200, "Cappuccino workshop: production aisle between sewing stations"],
+};
 const stages = [
-  ["Project brief & paper patterns", "Provide equipment dimensions and a carrying layout. Before cutting sample material, verify paper-pattern dimensions, panel joins and pocket orientation."],
-  ["Materials & construction", "Review outer fabric, lining and trim. Approve a machine-embroidery swatch where applicable; mark webbing position and reinforce load-bearing joins before sewing and assembling the sample."],
-  ["Sample QC & approval", "Check the loaded bag with the intended shoes, rackets and clothing. Verify dividers, ventilated shoe compartment access, stitching and closure clearance, then sign off the revised sample before bulk."],
-  ["Production & QC", "Use the approved sample to check seams, strap anchors, embroideries and compartment layout. Confirm packing and shipment requirements separately."],
+  ["Requirements", "Confirm the target style, packing list, quantity per style, reference dimensions and intended use.", null],
+  ["Paper patterns", "Check panel joins, openings and compartment orientation before cutting the sample.", "panels"],
+  ["Material selection", "Review outer fabric, backing, lining and trim. Confirm the material grade before approving the sample.", "panels"],
+  ["Machine embroidery", "Approve the logo swatch, placement and legibility before using the artwork. Request an approved process photo if needed.", null],
+  ["Webbing placement", "Compare strap angles, clearance and anchor positions on the loaded sample.", "sewing"],
+  ["Load-point reinforcement", "Review the reinforcement and seam construction at handles, strap anchors and carry points.", "sewing"],
+  ["Sewn assembly", "Check zipper clearance, binding, sewing access and divider orientation during assembly.", "sewing"],
+  ["Sample QC", "Load the intended rackets, footwear and clothing. Check access, closure, dividers and comfortable carry.", null],
+  ["Buyer approval", "Record the agreed sample, material choices and allowed changes before bulk work.", null],
+  ["Bulk production", "Use the approved reference sample as the baseline for materials, components and assembly.", "aisle"],
+  ["Final inspection", "Check agreed dimensions, seams, zipper operation, labelling and packing against the approved sample.", null],
+  ["Packing & delivery", "Confirm carton requirements, destination and shipment scope separately.", null],
 ];
+const views = {
+  open: ["Open view", "S001-03-open.png", "Opened S001 design concept showing racket dividers and separate footwear entry"],
+  front: ["Front view", "S001-01-main.png", "Front S001 design concept showing handles and side panel"],
+  back: ["Carry view", "S001-02-back.png", "S001 design concept showing rear shoulder straps"],
+  detail: ["Shoe detail", "S001-04-detail.png", "S001 design concept showing shoes in a separate compartment"],
+};
 const hotspots = [
-  ["Racket zones", "Two padded zones are shown in the concept. Check racket heads, handles and closure clearance with the intended load. If a detachable racket sleeve is a separate requirement, request a fit check; it is not an S001 attachment claim.", 50, 47],
-  ["Footwear entry", "A separate opening keeps footwear outside the main load. Verify access with the intended shoes and the main zone packed.", 11, 72],
-  ["Ventilation panel", "Airflow is a design direction, not a measured performance claim. Review openings and lining on the sample.", 54, 75],
+  ["Racket zones", "The concept shows padded dividers. Check the actual racket heads, handles and closure with the intended load. A detachable sleeve is a separate fit request.", 47, 53],
+  ["Footwear entry", "The concept shows a separate front opening. Verify the buyer’s target shoe size, loading direction and clearance with the main zone packed.", 14, 76],
+  ["Ventilation panel", "The dotted side panel is a design detail, not evidence of measured airflow. Verify lining and proposed openings on the sample.", 63, 78],
 ];
 const productHref = "/padel-bags/custom-60l-padel-racket-duffel";
 const factoryHref = "/#factory-development-proof";
@@ -30,13 +49,16 @@ const shortOptions = {
   "PDB016": "PDB016 · Match Carryall",
   "Separate ventilated compartment": "Ventilated shoe bay",
   "Separate ball-tube pocket": "Separate tube pocket",
-  "High-tenacity nylon (grade to review)": "High-tenacity nylon",
+  "Premium nylon (grade to review)": "Premium nylon",
+  "Premium PU (material and finish to review)": "Premium PU",
+  "Waterproof wet pouch requested (test required)": "Waterproof wet pouch target",
+  "Convertible carry system (layout to review)": "Convertible carry system",
   "Recycled polyester (RPET; verify evidence)": "Recycled polyester (RPET)",
   "YKK (series and sourcing to review)": "YKK (review sourcing)",
   "Modular straps (attachment to review)": "Modular straps",
 };
 const initial = {
-  style: "S001", quantity: "300",
+  style: "S001", quantity: "300", capacityLitres: "", racketQuantity: "",
   ...Object.fromEntries(Object.entries(fields).map(([key, options]) => [key, options[0]])),
 };
 
@@ -45,42 +67,43 @@ export function GlobalReachMap() {
   const market = markets[active];
   return <article className={s.card} aria-labelledby="visual-global-title">
     <p className={s.marker}>01 / GLOBAL PROJECTS</p><h3 id="visual-global-title">Global manufacturing &amp; export support</h3>
-    <svg className={s.map} viewBox="0 0 500 214" aria-hidden="true">
-      <defs>
-        <pattern id="padel-world-grid" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M14 0H0V14" fill="none" stroke="#e1e7fd" strokeWidth=".8"/></pattern>
-        <linearGradient id="padel-world-route" x2="1" y2="1"><stop stopColor="#9865e7"/><stop offset="1" stopColor="#336bee"/></linearGradient>
-      </defs>
-      <path fill="url(#padel-world-grid)" d="M0 0h500v214H0z"/>
-      <path d="M0 107H500M250 0V214" stroke="#c2cdec" strokeDasharray="2 6"/>
-      <path fill="#dbe2fa" stroke="#9daee3" d="m25 75 24-28 45-12 28 11 26-7 22 13-6 15-23 6-13 22-20 10-14 21-18-15-28-2zm133-40 16-16 28-5 14 13-14 21-26 8zm-43 90 23 4 13 20 28 10-9 17-21 28-18 6-1-32-13-17zm99-49 16-15 24 5 18-15 46-9 39 3 24-8 30 10 54 4 20 16-27 9-14 20-36 4-10 21-30 12-11 20-16-26-28 5-26-20-19 4-18-12-28 5zm29 40 39 1 25 25-16 28-11 25-16 3-13-31-17-13zm116 35 20 3 11 15-17 3zm38 25 26-14 35 15 16 13-17 15-49-5z"/>
-      {markets.slice(1).map((m, i) => <path key={m[0]} d={`M407 96Q${(407+m[3])/2} 8 ${m[3]} ${m[4]}`} className={active === i + 1 ? s.routeActive : s.route} />)}
-      {markets.map(([name, , , x, y], index) => <g key={name}><circle cx={x} cy={y} r={index === active ? 13 : 8} fill="#9b82ee" opacity=".25"/><circle cx={x} cy={y} r="4.5" fill={index === active ? "#5b34c7" : "#526ee2"}/></g>)}
-    </svg>
+    <div className={s.mapFrame}>
+      <Image className={s.mapLand} src="/images/padel/padel-studio-world.svg" alt="" width={500} height={220} loading="lazy" unoptimized/>
+      <svg className={s.map} viewBox="0 0 500 220" aria-hidden="true">
+        <defs><linearGradient id="padel-world-route" gradientUnits="userSpaceOnUse" x1="264" y1="50" x2="407" y2="92"><stop stopColor="#9760e9"/><stop offset="1" stopColor="#336bee"/></linearGradient></defs>
+        <path d="M0 128H500M250 0V220" stroke="#c2cdec" strokeDasharray="2 6"/>
+        <path d="M407.2 92.1Q340 18 263.9 50.8" className={active === 2 ? s.route : s.routeActive}/>
+      </svg>
+      {markets.filter(m => m[3] !== undefined).map(([name, label, , x, y], index) => <button type="button" className={s.mapPin} key={name} aria-label={`Map: ${name}`} aria-pressed={active === index} title={label} style={{left: `${x / 5}%`, top: `${y / 2.2}%`}} onClick={() => setActive(index)}><span aria-hidden="true"/></button>)}
+    </div>
     <div className={s.chips} aria-label="Market views">{markets.map(([name], index) => <button type="button" key={name} aria-pressed={active === index} onClick={() => setActive(index)}>{name}</button>)}</div>
     <div className={s.readout} role="status"><strong>{market[1]}</strong><p>{market[2]}</p></div>
     <details className={s.notes}><summary>All market notes and sources</summary><ul>{markets.map(m => <li key={m[0]}><strong>{m[0]}:</strong> {m[2]}</li>)}</ul><Link href="/about-us" prefetch={false}>About our OEM/ODM manufacturing</Link> · <Link href={productHref} prefetch={false}>S001 buyer reference</Link></details>
-    <p className={s.muted}>Schematic map, not to scale. Lines illustrate project support, not actual shipments or volumes.</p>
+    <p className={s.muted}>Illustrative support link, not a shipment route or sales footprint.</p>
   </article>;
 }
 
 export function OemOdmFlow() {
   const [active, setActive] = useState(0);
+  const photo = factoryPhotos[stages[active][2]];
   return <article className={s.card} aria-labelledby="visual-flow-title">
     <p className={s.marker}>02 / PROJECT WORKFLOW</p><h3 id="visual-flow-title">From specification to production</h3>
     <p>Approve the paper pattern and trim before assembly. Check the loaded sample and sign off before production.</p>
     <div className={s.flow}><svg viewBox="0 0 400 100" aria-hidden="true" preserveAspectRatio="none"><path d="M0 42C124 42 151 13 201 13s80 66 199 66M0 50C124 50 151 34 201 34s80 27 199 27M0 58C124 58 151 71 201 71s80-30 199-30" /></svg>
-    {stages.map(([title], index) => <button type="button" key={title} aria-pressed={active === index} onClick={() => setActive(index)}><span>0{index + 1}</span>{title}</button>)}</div>
+    {stages.map(([title], index) => <button type="button" key={title} aria-pressed={active === index} onClick={() => setActive(index)}><span>{String(index + 1).padStart(2, "0")}</span>{title}</button>)}</div>
     <div className={s.readout} role="status"><strong>{stages[active][0]}</strong><p>{stages[active][1]}</p></div>
     <details className={s.notes}><summary>Read the complete process</summary><ol>{stages.map(([title, body]) => <li key={title}><strong>{title}:</strong> {body}</li>)}</ol></details>
-    <figure className={s.workshop}><Image src="/images/workshop/sewing-production.webp" alt="Cappuccino workshop with sewing machines and production baskets" width={1920} height={864} sizes="(max-width: 720px) 92vw, 520px" loading="lazy"/><figcaption>Existing factory photograph. <Link href="/factory-trust-materials" prefetch={false}>See factory evidence</Link>.</figcaption></figure>
+    {photo ? <figure className={s.workshop}><Image src={`/images/workshop/${photo[0]}.webp`} alt={photo[3]} width={photo[1]} height={photo[2]} sizes="(max-width: 720px) 92vw, 520px" loading="lazy"/><figcaption>Existing factory photograph. It illustrates the workshop, not this buyer’s job. <Link href="/factory-trust-materials" prefetch={false}>See factory evidence</Link>.</figcaption></figure> : <p className={s.muted}>No separately verified image is shown for this checkpoint.</p>}
     <Link href={factoryHref} prefetch={false}>Factory &amp; development proof →</Link> <span aria-hidden="true"> · </span> <Link href="/quality-inspection-guide" prefetch={false}>Quality inspection guide →</Link>
   </article>;
 }
 
 export function ProductHotspots() {
   const [active, setActive] = useState(0);
+  const [view, setView] = useState("open");
   function select(index) {
     setActive(index);
+    setView("open");
     countVisualEvent("feature_hotspot_click");
   }
   return <article className={s.card} aria-labelledby="visual-hotspots-title">
@@ -88,10 +111,11 @@ export function ProductHotspots() {
     <p>See how rackets and footwear are separated in the design concept.</p>
     <figure className={s.productFigure}>
       <div className={s.imageStage}>
-        <Image src="/images/padel/S001/S001-03-open.png" alt="Open S001 design concept showing racket dividers and front footwear entry" width={900} height={900} sizes="(max-width: 720px) 90vw, 500px" loading="lazy" />
-        {hotspots.map(([title, , x, y], index) => <button type="button" className={s.pin} style={{ left: `${x}%`, top: `${y}%` }} key={title} aria-label={title} aria-pressed={active === index} onClick={() => select(index)}>{index + 1}</button>)}
+        <Image src={`/images/padel/S001/${views[view][1]}`} alt={views[view][2]} width={900} height={900} sizes="(max-width: 720px) 90vw, 500px" loading="lazy" />
+        {view === "open" && hotspots.map(([title, , x, y], index) => <button type="button" className={s.pin} style={{ left: `${x}%`, top: `${y}%` }} key={title} aria-label={title} aria-pressed={active === index} onClick={() => select(index)}>{index + 1}</button>)}
       </div><figcaption>Design concept. Final fit and performance require sample verification.</figcaption>
     </figure>
+    <div className={s.chips} aria-label="S001 concept angles">{Object.entries(views).map(([key, [label]]) => <button type="button" key={key} aria-pressed={view === key} onClick={() => setView(key)}>{label}</button>)}</div>
     <div className={s.chips} aria-label="Feature list">{hotspots.map(([title], index) => <button key={title} type="button" aria-pressed={active === index} onClick={() => select(index)}>{title}</button>)}</div>
     <div className={s.readout} role="status"><strong>{hotspots[active][0]}</strong><p>{hotspots[active][1]}</p></div>
     <details className={s.notes}><summary>Read all feature notes</summary><ol>{hotspots.map(([title, body]) => <li key={title}><strong>{title}:</strong> {body}</li>)}</ol></details>
@@ -107,12 +131,23 @@ export function ProductConfigurationEngine() {
   const manual = useRef(null);
   const brief = buildSpecBrief(options);
   const valid = Boolean(brief);
+  const custom = {
+    Capacity: ["Custom capacity", "capacityLitres", "Target capacity (litres)", "decimal"],
+    "Racket count": ["Custom racket count", "racketQuantity", "Target racket count", "numeric"],
+  };
   const groups = [
     ["Fit & compartments", ["Capacity", "Shoe storage", "Shoe fit", "Racket storage", "Racket count", "Bottle storage", "Ball tube", "Wet storage"]],
     ["Carry & finish", ["Carry system", "Material", "Colour", "Zipper", "Logo", "Packaging"]],
   ];
   function field(label) {
-    return <div className={s.field} key={label}><label htmlFor={`visual-spec-${label.replaceAll(" ", "-").toLowerCase()}`}>{label}</label><select id={`visual-spec-${label.replaceAll(" ", "-").toLowerCase()}`} value={options[label]} onChange={e => change(label, e.target.value)}>{fields[label].map(choice => <option key={choice} value={choice}>{shortOptions[choice] ?? choice}</option>)}</select></div>;
+    const id = `visual-spec-${label.replaceAll(" ", "-").toLowerCase()}`;
+    const extra = custom[label];
+    return <div className={s.field} key={label}>
+      <label htmlFor={id}>{label}</label>
+      <select id={id} value={options[label]} onChange={e => change(label, e.target.value)}>{fields[label].map(choice => <option key={choice} value={choice}>{shortOptions[choice] ?? choice}</option>)}</select>
+      {extra && options[label] === extra[0] && <><label htmlFor={`${id}-custom`}>{extra[2]}</label><input id={`${id}-custom`} type="text" inputMode={extra[3]} maxLength={extra[3] === "decimal" ? 5 : 3} required value={options[extra[1]]} onChange={e => change(extra[1], e.target.value)} /></>}
+    </div>;
+
   }
   async function copy() {
     try {
@@ -145,12 +180,19 @@ export function ProductConfigurationEngine() {
     <p className={s.muted}>Planning modular sports travel bags instead? <Link href="/custom-travel-backpacks-weekender-bags" prefetch={false}>Compare the Travel &amp; Weekender range</Link>.</p>
     <div className={s.config} role="group" aria-label="Padel specifications" data-clarity-mask="true">
       <div className={s.field}><label htmlFor="visual-spec-style">Style</label><select id="visual-spec-style" value={options.style} onChange={e => change("style", e.target.value)}>{styleOptions.map(style => <option value={style} key={style}>{shortOptions[style] ?? styleLabels[style]}</option>)}</select></div>
-      <div className={s.field}><label htmlFor="visual-spec-quantity">Quantity (pieces per style)</label><input id="visual-spec-quantity" type="number" inputMode="numeric" min={MOQ} max={9999999} step="1" required value={options.quantity} aria-invalid={!valid} onChange={e => change("quantity", e.target.value)} /></div>
+      <div className={s.field}><label htmlFor="visual-spec-quantity">Quantity (pieces per style)</label><input id="visual-spec-quantity" type="number" inputMode="numeric" min={MOQ} max={9999999} step="1" required value={options.quantity} aria-invalid={!/^\d{1,7}$/.test(options.quantity) || Number(options.quantity) < MOQ} onChange={e => change("quantity", e.target.value)} /></div>
+      <div className={s.presets}><span>Quantity shortcuts (per style)</span><div className={s.chips}>{QUANTITY_PRESETS.map(q => <button type="button" key={q} aria-pressed={options.quantity === String(q)} onClick={() => change("quantity", String(q))}>{q.toLocaleString("en-US")}</button>)}</div></div>
       {groups.map(([title, labels]) => <fieldset className={s.group} key={title}><legend>{title}</legend>{labels.map(field)}</fieldset>)}
-      <p className={s.message} role="status">{storageError ? "Automatic transfer is unavailable in this browser. Copy the brief below and paste it into the standard enquiry." : !valid ? "Enter a whole number from 300 to 9,999,999 for a custom bulk brief." : "Every selection is a target request. Fit, materials and performance require sample approval. No price or lead time is quoted."}</p>
+      <p className={s.message} role="status">{storageError ? "Automatic transfer is unavailable in this browser. Copy the brief below and paste it into the standard enquiry." : !valid ? "Enter a whole quantity from 300 to 9,999,999. If you choose a custom capacity or racket count, enter its target value too." : "Every selection is a target request. Fit, materials and performance require sample approval. No price or lead time is quoted."}</p>
       <div className={s.actions}><button className={s.primary} type="button" onClick={next} disabled={!valid}>Review in enquiry form →</button><a href="#padel-format-comparison" onClick={() => countVisualEvent("product_comparison")}>Compare formats</a></div>
     </div>
-    {valid && <details className={s.notes} open={storageError || undefined}><summary>Copy brief manually</summary><label className={s.manual} htmlFor="padel-manual-brief">Your project brief</label><textarea id="padel-manual-brief" ref={manual} readOnly value={brief} className={s.manual} rows={7} data-clarity-mask="true"/><button type="button" className={s.primary} onClick={copy}>Copy project brief</button><p role="status">{copyStatus}</p></details>}
+    {valid && <section className={s.brief} aria-labelledby="padel-summary">
+      <h4 id="padel-summary">Your procurement summary</h4>
+      <p>{styleLabels[options.style]} · {Number(options.quantity).toLocaleString("en-US")} pieces per style</p>
+      <label className={s.manual} htmlFor="padel-manual-brief">Full brief for your enquiry</label>
+      <textarea id="padel-manual-brief" ref={manual} readOnly value={brief} className={s.manual} rows={7} data-clarity-mask="true"/>
+      <button type="button" className={s.primary} onClick={copy}>Copy project brief</button><p role="status">{copyStatus}</p>
+    </section>}
     <Link href={RFQ_HREF} prefetch={false}>Open standard enquiry / ask about a sample →</Link>
   </article>;
 }

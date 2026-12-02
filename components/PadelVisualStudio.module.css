@@ -18,3 +18,14 @@
 @media(max-width:480px){.group{grid-template-columns:minmax(0,1fr)}.actions .primary{width:100%}.flow{gap:8px}.flow button{padding:6px 8px}}
 .studio,.studio h3[id]{scroll-margin-top:96px}
 @media(min-width:721px) and (max-width:1100px){.config>.field:first-child{grid-column:1/-1}}
+.mapFrame{position:relative;isolation:isolate;aspect-ratio:500/220;margin:12px 0;background:repeating-linear-gradient(90deg,#e8edfd 0 1px,transparent 1px 14px),linear-gradient(115deg,#f7f8ff,#eceeff);border:1px solid var(--border);border-radius:12px}
+.mapLand,.mapFrame .map{position:absolute;inset:0;width:100%;height:100%;border:0;margin:0;background:transparent;border-radius:inherit;pointer-events:none}
+.mapPin{position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);width:44px;height:44px;border:0;background:transparent;border-radius:50%;cursor:pointer;touch-action:manipulation}
+.mapPin span{width:12px;height:12px;border-radius:50%;background:#4c54ad;box-shadow:0 0 0 5px #8c71e755,inset 0 0 0 2px #fff}
+.mapPin[aria-pressed=true] span,.mapPin:hover span,.mapPin:focus-visible span{background:#4028ad;box-shadow:0 0 0 8px #8c71e777,inset 0 0 0 2px #fff}
+.flow{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.flow svg{display:none}.flow button{padding:7px 8px;overflow-wrap:anywhere;min-height:58px}
+.card .chips+.chips{margin-top:8px}
+.presets{grid-column:1/-1;display:grid;gap:5px;font-weight:700;font-size:.85rem}.presets button{font-variant-numeric:tabular-nums}
+.brief{margin:12px 0;padding:12px;border:1px solid var(--border);background:#f5f6ff;border-radius:11px}.brief h4{font-size:1rem;margin:0 0 5px}.brief label{font-weight:700;font-size:.85rem}.brief textarea{font-size:16px;line-height:1.4;resize:vertical;border:1px solid #b5c0e6;border-radius:8px;padding:8px;background:#fff}.brief p:last-child:empty{display:none}
+.config select,.config input{font-size:16px}
+@media(max-width:390px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}

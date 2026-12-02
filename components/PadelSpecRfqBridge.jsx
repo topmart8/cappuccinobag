@@ -12,6 +12,33 @@ export default function PadelSpecRfqBridge() {
     let storage;
     try { storage = window.sessionStorage; } catch { storage = null; }
     const current = readSpecDraft(storage);
+    const form = input.form;
+    // Preserve only this inquiry's editable message in this tab/history entry.
+    // Never include it in shared storage, the route URL or a network request here.
+    let noteKey;
+    try {
+      if (storage) {
+        const state = window.history.state || {};
+        const noteId = state.cappuccinoPadelNoteId || window.crypto.randomUUID();
+        if (!state.cappuccinoPadelNoteId) window.history.replaceState({ ...state, cappuccinoPadelNoteId: noteId }, "");
+        if (/^[0-9a-f-]{36}$/.test(noteId)) noteKey = `cappuccino:padel-note:${noteId}`;
+        if (noteKey && !input.value) input.value = storage.getItem(noteKey) ?? "";
+      }
+    } catch { noteKey = undefined; }
+    function saveNote() {
+      if (!noteKey) return;
+      try {
+        if (input.value) storage.setItem(noteKey, input.value);
+        else storage.removeItem(noteKey);
+      } catch {}
+    }
+    function clearNote() {
+      if (!noteKey) return;
+      try { storage.removeItem(noteKey); } catch {}
+    }
+    input.addEventListener("input", saveNote);
+    form?.addEventListener("reset", clearNote);
+    window.addEventListener("pagehide", saveNote);
     const tools = document.createElement("div");
     tools.setAttribute("data-clarity-mask", "true");
     const button = document.createElement("button");
@@ -43,14 +70,17 @@ export default function PadelSpecRfqBridge() {
       offer();
       if (result.status === "inserted") {
         input.value = result.text;
+        saveNote();
         countVisualEvent("rfq_prefill");
         feedback.textContent = "Configuration added. You can edit your message before sending.";
       } else if (result.status === "present") {
         feedback.textContent = "This configuration is already in your message.";
+      } else if (result.status === "edited") {
+        feedback.textContent = "A configuration is already in your message. Keep editing it, or remove the entire configuration block before choosing Restore. Your other notes will not be changed.";
       } else if (result.status === "confirm") {
         confirmation = input.value;
         button.textContent = "Confirm restore of original configuration";
-        feedback.textContent = "This configuration was added before. Restoring the original will append it and keep your current text. If you edited a configuration in place, remove that old block first to avoid sending two versions.";
+        feedback.textContent = "This configuration was added before. Restoring the original will append it and keep your current text.";
       } else if (result.status === "unavailable") {
         feedback.textContent = "Browser storage is unavailable. Return to the studio and copy the brief manually.";
       } else if (result.status === "expired") { expire(); }
@@ -71,11 +101,11 @@ export default function PadelSpecRfqBridge() {
     const expiry = current ? window.setTimeout(expire, Math.max(0, current.draft.created + DRAFT_TTL - Date.now())) : undefined;
     const frame = window.requestAnimationFrame(() => {
       const navigation = performance.getEntriesByType("navigation")[0];
-      if (!current || current.draft.applied || input.value.trim() || navigation?.type !== "navigate" ||
+      if (!current || current.draft.applied || input.value || navigation?.type !== "navigate" ||
           document.referrer.split(/[?#]/)[0] !== `${window.location.origin}/racket-sports/padel-bags` || !navigator.locks) return;
       // A duplicated tab can inherit sessionStorage. Serialize the permission to auto-insert across same-origin tabs.
       navigator.locks.request("cappuccino:padel-spec-auto", () => {
-        if (!active || input.value.trim() || readSpecDraft(storage)?.draft.id !== current.draft.id) return;
+        if (!active || input.value || readSpecDraft(storage)?.draft.id !== current.draft.id) return;
         try { if (claimAutomaticInsert(window.localStorage, current.draft)) insert(false); } catch {}
       }).catch(() => {});
     });
@@ -85,6 +115,9 @@ export default function PadelSpecRfqBridge() {
       window.clearTimeout(expiry);
       button.removeEventListener("click", activate);
       input.removeEventListener("input", edited);
+      input.removeEventListener("input", saveNote);
+      form?.removeEventListener("reset", clearNote);
+      window.removeEventListener("pagehide", saveNote);
       tools.remove();
     };
   }, []);
