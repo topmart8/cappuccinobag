@@ -1,51 +1,90 @@
 "use client";
 import { useEffect } from "react";
-import { insertSpecDraft, readSpecDraft, countVisualEvent } from "../lib/padel-spec-brief.mjs";
+import { claimAutomaticInsert, insertSpecDraft, readSpecDraft, countVisualEvent, DRAFT_TTL } from "../lib/padel-spec-brief.mjs";
 
 export default function PadelSpecRfqBridge() {
   useEffect(() => {
     const context = new URLSearchParams(window.location.search);
     if (context.get("brief") !== "padel-spec" || context.has("format") || context.get("product") !== "Padel Bags") return;
-    const form = document.querySelector(".inquiry-form.rfq-form");
-    const input = form?.elements.namedItem("message");
+    const input = document.querySelector(".inquiry-form.rfq-form")?.elements.namedItem("message");
     const label = input?.closest?.("label");
     if (!(input instanceof HTMLTextAreaElement) || !label) return;
     let storage;
-    try { storage = window.sessionStorage; } catch { return; }
-    if (!readSpecDraft(storage)) return;
-
+    try { storage = window.sessionStorage; } catch { storage = null; }
+    const current = readSpecDraft(storage);
     const tools = document.createElement("div");
     tools.setAttribute("data-clarity-mask", "true");
     const button = document.createElement("button");
     button.type = "button";
     button.className = "btn btn-secondary";
-    button.textContent = "Insert saved Padel configuration";
     const feedback = document.createElement("p");
     feedback.setAttribute("role", "status");
-    tools.append(button, feedback);
-    label.after(tools);
+    const link = document.createElement("a");
+    link.href = "/racket-sports/padel-bags#visual-config-title";
+    link.textContent = "Return to the buying studio";
+    function addControls() { if (current) tools.append(button); tools.append(feedback, link); label.after(tools); }
+    addControls();
 
+    let active = true;
+    let confirmation;
+    function offer() {
+      const saved = readSpecDraft(storage);
+      button.textContent = saved?.draft.applied ? "Restore saved Padel configuration" : "Insert saved Padel configuration";
+    }
+    function expire() {
+      confirmation = undefined;
+      button.disabled = true;
+      feedback.textContent = "The saved configuration is no longer available here. Recreate it in the buying studio and copy it manually if needed.";
+    }
     function insert(explicit) {
-      const result = insertSpecDraft(storage, input.value, explicit);
+      const confirmed = confirmation === input.value;
+      const result = insertSpecDraft(storage, input.value, explicit, Date.now(), confirmed);
+      confirmation = undefined;
+      offer();
       if (result.status === "inserted") {
         input.value = result.text;
         countVisualEvent("rfq_prefill");
         feedback.textContent = "Configuration added. You can edit your message before sending.";
       } else if (result.status === "present") {
         feedback.textContent = "This configuration is already in your message.";
-      } else if (result.status === "retained") {
-        feedback.textContent = "Your configuration is available for 15 minutes in this tab. Insert it without replacing your message.";
-      } else {
-        button.disabled = true;
-        feedback.textContent = "This configuration is no longer available. Return to the buying studio to create another.";
-      }
+      } else if (result.status === "confirm") {
+        confirmation = input.value;
+        button.textContent = "Confirm restore of original configuration";
+        feedback.textContent = "This configuration was added before. Restoring the original will append it and keep your current text. If you edited a configuration in place, remove that old block first to avoid sending two versions.";
+      } else if (result.status === "unavailable") {
+        feedback.textContent = "Browser storage is unavailable. Return to the studio and copy the brief manually.";
+      } else if (result.status === "expired") { expire(); }
     }
     const activate = () => insert(true);
+    const edited = () => {
+      if (confirmation !== undefined) {
+        confirmation = undefined;
+        offer();
+        feedback.textContent = "Message changed. Review the restore option again if needed.";
+      }
+    };
+    offer();
+    feedback.textContent = "Insert the saved configuration without replacing your message. It is available for up to 15 minutes after creation.";
+    if (!current) expire();
     button.addEventListener("click", activate);
-    const frame = window.requestAnimationFrame(() => insert(false));
+    input.addEventListener("input", edited);
+    const expiry = current ? window.setTimeout(expire, Math.max(0, current.draft.created + DRAFT_TTL - Date.now())) : undefined;
+    const frame = window.requestAnimationFrame(() => {
+      const navigation = performance.getEntriesByType("navigation")[0];
+      if (!current || current.draft.applied || input.value.trim() || navigation?.type !== "navigate" ||
+          document.referrer.split(/[?#]/)[0] !== `${window.location.origin}/racket-sports/padel-bags` || !navigator.locks) return;
+      // A duplicated tab can inherit sessionStorage. Serialize the permission to auto-insert across same-origin tabs.
+      navigator.locks.request("cappuccino:padel-spec-auto", () => {
+        if (!active || input.value.trim() || readSpecDraft(storage)?.draft.id !== current.draft.id) return;
+        try { if (claimAutomaticInsert(window.localStorage, current.draft)) insert(false); } catch {}
+      }).catch(() => {});
+    });
     return () => {
+      active = false;
       window.cancelAnimationFrame(frame);
+      window.clearTimeout(expiry);
       button.removeEventListener("click", activate);
+      input.removeEventListener("input", edited);
       tools.remove();
     };
   }, []);
