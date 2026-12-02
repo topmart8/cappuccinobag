@@ -24,6 +24,17 @@ const hotspots = [
 ];
 const productHref = "/padel-bags/custom-60l-padel-racket-duffel";
 const factoryHref = "/#factory-development-proof";
+const shortOptions = {
+  "S001": "S001 · Padel Duffel",
+  "S002": "S002 · Urban Backpack",
+  "PDB016": "PDB016 · Match Carryall",
+  "Separate ventilated compartment": "Ventilated shoe bay",
+  "Separate ball-tube pocket": "Separate tube pocket",
+  "High-tenacity nylon (grade to review)": "High-tenacity nylon",
+  "Recycled polyester (RPET; verify evidence)": "Recycled polyester (RPET)",
+  "YKK (series and sourcing to review)": "YKK (review sourcing)",
+  "Modular straps (attachment to review)": "Modular straps",
+};
 const initial = {
   style: "S001", quantity: "300",
   ...Object.fromEntries(Object.entries(fields).map(([key, options]) => [key, options[0]])),
@@ -101,7 +112,7 @@ export function ProductConfigurationEngine() {
     ["Carry & finish", ["Carry system", "Material", "Colour", "Zipper", "Logo", "Packaging"]],
   ];
   function field(label) {
-    return <div className={s.field} key={label}><label htmlFor={`visual-spec-${label.replaceAll(" ", "-").toLowerCase()}`}>{label}</label><select id={`visual-spec-${label.replaceAll(" ", "-").toLowerCase()}`} value={options[label]} onChange={e => change(label, e.target.value)}>{fields[label].map(choice => <option key={choice}>{choice}</option>)}</select></div>;
+    return <div className={s.field} key={label}><label htmlFor={`visual-spec-${label.replaceAll(" ", "-").toLowerCase()}`}>{label}</label><select id={`visual-spec-${label.replaceAll(" ", "-").toLowerCase()}`} value={options[label]} onChange={e => change(label, e.target.value)}>{fields[label].map(choice => <option key={choice} value={choice}>{shortOptions[choice] ?? choice}</option>)}</select></div>;
   }
   async function copy() {
     try {
@@ -133,7 +144,7 @@ export function ProductConfigurationEngine() {
     <p className={s.rule}>New custom MOQ: 300 pieces per style. Quantities cannot be combined across styles. Samples are assessed separately.</p>
     <p className={s.muted}>Planning modular sports travel bags instead? <Link href="/custom-travel-backpacks-weekender-bags" prefetch={false}>Compare the Travel &amp; Weekender range</Link>.</p>
     <div className={s.config} role="group" aria-label="Padel specifications" data-clarity-mask="true">
-      <div className={s.field}><label htmlFor="visual-spec-style">Style</label><select id="visual-spec-style" value={options.style} onChange={e => change("style", e.target.value)}>{styleOptions.map(style => <option value={style} key={style}>{styleLabels[style]}</option>)}</select></div>
+      <div className={s.field}><label htmlFor="visual-spec-style">Style</label><select id="visual-spec-style" value={options.style} onChange={e => change("style", e.target.value)}>{styleOptions.map(style => <option value={style} key={style}>{shortOptions[style] ?? styleLabels[style]}</option>)}</select></div>
       <div className={s.field}><label htmlFor="visual-spec-quantity">Quantity (pieces per style)</label><input id="visual-spec-quantity" type="number" inputMode="numeric" min={MOQ} max={9999999} step="1" required value={options.quantity} aria-invalid={!valid} onChange={e => change("quantity", e.target.value)} /></div>
       {groups.map(([title, labels]) => <fieldset className={s.group} key={title}><legend>{title}</legend>{labels.map(field)}</fieldset>)}
       <p className={s.message} role="status">{storageError ? "Automatic transfer is unavailable in this browser. Copy the brief below and paste it into the standard enquiry." : !valid ? "Enter a whole number from 300 to 9,999,999 for a custom bulk brief." : "Every selection is a target request. Fit, materials and performance require sample approval. No price or lead time is quoted."}</p>
