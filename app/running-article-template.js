@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { JsonLd, Link, RunningActions, RunningBreadcrumb, RunningShell } from "./running-components";
+import { JsonLd, Link, RunningActions, RunningBreadcrumb, RunningCardVisual, RunningShell } from "./running-components";
 import { runningArticleMap, runningArticles } from "./running-articles";
 import { runningProductMap, runningSiteUrl } from "./running-data";
 
@@ -97,7 +97,7 @@ export async function RunningArticlePage({ params }) {
             <div className="running-heading"><div><p className="eyebrow">Related products</p><h2>Apply the buying criteria to these concepts</h2></div><Link className="running-text-link" href="/running-waist-packs">View all 30 SKU</Link></div>
             <div className="running-product-grid">{related.map((product) => (
               <article className="running-product-card" key={product.sku}>
-                <Image src={product.image} width={1200} height={900} sizes="(max-width: 700px) calc(100vw - 28px), 24vw" alt={product.imageAlt} />
+                <RunningCardVisual product={product} sizes="(max-width: 700px) calc(100vw - 28px), 24vw" />
                 <div><p className="eyebrow">{product.sku}</p><h3><Link href={product.href}>{product.name}</Link></h3><Link className="running-text-link" href={product.href}>View development page</Link></div>
               </article>
             ))}</div>

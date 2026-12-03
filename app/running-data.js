@@ -1,3 +1,10 @@
+export const runningCustomMOQ = "New fully custom bulk orders start at 300 pieces per style. Different styles cannot be combined. Samples are assessed separately; certain materials, hardware or packaging may require higher quantities.";
+
+// Keep the imagery decision consistent wherever this development brief appears.
+export function isRunningPhotoWithheld(product) {
+  return product.sku === "RW003";
+}
+
 export const runningSiteUrl = "https://www.cappuccinobag.com";
 export const runningCollectionUrl = "/running-waist-packs/";
 export const runningWhatsappUrl =
@@ -161,7 +168,7 @@ export const runningFaqs = [
   },
   {
     question: "What is the MOQ?",
-    answer: "MOQ depends on material and customization. Stock materials, custom-dyed textiles, molded hardware, logo methods and packaging can have different minimums, so the factory confirms MOQ after reviewing the project.",
+    answer: runningCustomMOQ,
   },
 ];
 
