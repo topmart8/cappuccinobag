@@ -9,10 +9,16 @@ import {
 } from "./running-components";
 import {
   runningCollectionUrl,
+  runningCustomMOQ,
   runningProductMap,
   runningProducts,
   runningSiteUrl,
 } from "./running-data";
+
+// Pilot only: without matched, authorized photography this route stays a textual development brief.
+function useTextOnlyPhotoPilot(product) {
+  return product.sku === "RW003";
+}
 
 export function getRunningProductStaticParams() {
   return runningProducts.map((product) => ({ slug: product.slug }));
@@ -32,9 +38,9 @@ export async function getRunningProductMetadata({ params }) {
       description: product.metaDescription,
       url: canonical,
       type: "website",
-      images: [{ url: `${runningSiteUrl}${product.image}`, width: 1200, height: 900, alt: product.imageAlt }],
+      images: useTextOnlyPhotoPilot(product) ? [] : [{ url: `${runningSiteUrl}${product.image}`, width: 1200, height: 900, alt: product.imageAlt }],
     },
-    twitter: { card: "summary_large_image", title: product.metaTitle, description: product.metaDescription, images: [product.image] },
+    twitter: { card: useTextOnlyPhotoPilot(product) ? "summary" : "summary_large_image", title: product.metaTitle, description: product.metaDescription, images: useTextOnlyPhotoPilot(product) ? [] : [product.image] },
     robots: { index: true, follow: true },
   };
 }
@@ -57,7 +63,7 @@ export async function RunningProductPage({ params }) {
   ];
   const productFaqs = [
     ["What can be customized?", `The ${product.name} can be developed by pattern, waist range, pocket layout, materials, hardware, colors, logo methods, labels and packaging.`],
-    ["What is the MOQ?", "MOQ depends on material and customization. The factory confirms it after reviewing the specification, material source, hardware, logo and packaging."],
+    ["What is the MOQ?", runningCustomMOQ],
     ["How is fit and bounce reviewed?", "A loaded sample should be worn across the target waist range and checked while walking and running. The agreed brief defines load, fit and acceptance notes."],
     ["Can we submit our own tech pack?", "Yes. Upload a tech pack through the RFQ form or email it with quantity, target market, timing and any required test criteria."],
   ];
@@ -84,7 +90,7 @@ export async function RunningProductPage({ params }) {
       category: "Custom running waist packs and running belts",
       audience: { "@type": "BusinessAudience", audienceType: "Running brands, sports retailers, clubs, event programs and private-label buyers" },
     },
-  ];
+  ].filter((schema) => !useTextOnlyPhotoPilot(product) || schema["@type"] !== "Product");
 
   return (
     <>
@@ -103,10 +109,14 @@ export async function RunningProductPage({ params }) {
               <div className="running-notice"><strong>Development status:</strong> Concept / development option, not a stocked finished product. Final materials, dimensions, performance claims, MOQ, price and timing follow specification review and sampling.</div>
               <RunningActions format={`${product.sku} ${product.name}`} />
             </div>
+            {useTextOnlyPhotoPilot(product) ? (
+              <div className="running-notice"><strong>Sample photography:</strong> This development brief does not show a finished product. Review the fit and construction on an approved physical sample.</div>
+            ) : (
             <figure className="running-concept-figure">
               <Image src={product.image} width={1200} height={900} sizes="(max-width: 900px) calc(100vw - 36px), 48vw" alt={product.imageAlt} priority />
               <figcaption>Concept development card · not finished-product photography</figcaption>
             </figure>
+            )}
           </section>
 
           <section className="running-section running-two-column">
@@ -123,7 +133,7 @@ export async function RunningProductPage({ params }) {
               <div><dt>Color direction</dt><dd>{product.colors}. Custom-dyed material is subject to color approval and project-specific minimums.</dd></div>
               <div><dt>Logo options</dt><dd>Heat transfer, reflective print, silicone or rubber patch, embroidery, woven label, custom elastic and branded zipper-puller options.</dd></div>
               <div><dt>OEM / ODM options</dt><dd>Custom pattern, storage architecture, body-contact panel, elastic, buckle, zipper, reflective trim, labels, packaging and carton marks.</dd></div>
-              <div><dt>MOQ</dt><dd>MOQ depends on material and customization. Request a project review rather than relying on an invented fixed quantity.</dd></div>
+              <div><dt>MOQ</dt><dd>{runningCustomMOQ}</dd></div>
               <div><dt>Buyer types</dt><dd>Running brands, sports retailers, clubs, race organizers, importers and private-label product teams.</dd></div>
             </dl>
           </section>
