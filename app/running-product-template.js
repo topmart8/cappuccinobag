@@ -4,21 +4,18 @@ import {
   JsonLd,
   Link,
   RunningActions,
+  RunningCardVisual,
   RunningBreadcrumb,
   RunningShell,
 } from "./running-components";
 import {
+  isRunningPhotoWithheld,
   runningCollectionUrl,
   runningCustomMOQ,
   runningProductMap,
   runningProducts,
   runningSiteUrl,
 } from "./running-data";
-
-// Pilot only: without matched, authorized photography this route stays a textual development brief.
-function useTextOnlyPhotoPilot(product) {
-  return product.sku === "RW003";
-}
 
 export function getRunningProductStaticParams() {
   return runningProducts.map((product) => ({ slug: product.slug }));
@@ -38,9 +35,9 @@ export async function getRunningProductMetadata({ params }) {
       description: product.metaDescription,
       url: canonical,
       type: "website",
-      images: useTextOnlyPhotoPilot(product) ? [] : [{ url: `${runningSiteUrl}${product.image}`, width: 1200, height: 900, alt: product.imageAlt }],
+      images: isRunningPhotoWithheld(product) ? [] : [{ url: `${runningSiteUrl}${product.image}`, width: 1200, height: 900, alt: product.imageAlt }],
     },
-    twitter: { card: useTextOnlyPhotoPilot(product) ? "summary" : "summary_large_image", title: product.metaTitle, description: product.metaDescription, images: useTextOnlyPhotoPilot(product) ? [] : [product.image] },
+    twitter: { card: isRunningPhotoWithheld(product) ? "summary" : "summary_large_image", title: product.metaTitle, description: product.metaDescription, images: isRunningPhotoWithheld(product) ? [] : [product.image] },
     robots: { index: true, follow: true },
   };
 }
@@ -90,7 +87,7 @@ export async function RunningProductPage({ params }) {
       category: "Custom running waist packs and running belts",
       audience: { "@type": "BusinessAudience", audienceType: "Running brands, sports retailers, clubs, event programs and private-label buyers" },
     },
-  ].filter((schema) => !useTextOnlyPhotoPilot(product) || schema["@type"] !== "Product");
+  ].filter((schema) => !isRunningPhotoWithheld(product) || schema["@type"] !== "Product");
 
   return (
     <>
@@ -109,7 +106,7 @@ export async function RunningProductPage({ params }) {
               <div className="running-notice"><strong>Development status:</strong> Concept / development option, not a stocked finished product. Final materials, dimensions, performance claims, MOQ, price and timing follow specification review and sampling.</div>
               <RunningActions format={`${product.sku} ${product.name}`} />
             </div>
-            {useTextOnlyPhotoPilot(product) ? (
+            {isRunningPhotoWithheld(product) ? (
               <div className="running-notice"><strong>Sample photography:</strong> This development brief does not show a finished product. Review the fit and construction on an approved physical sample.</div>
             ) : (
             <figure className="running-concept-figure">
@@ -153,7 +150,7 @@ export async function RunningProductPage({ params }) {
             <div className="running-heading"><div><p className="eyebrow">Related products</p><h2>Compare adjacent running belt directions</h2></div><Link className="running-text-link" href={runningCollectionUrl}>View all 30 SKU</Link></div>
             <div className="running-product-grid">{related.map((item) => (
               <article className="running-product-card" key={item.sku}>
-                <Image src={item.image} width={1200} height={900} sizes="(max-width: 700px) calc(100vw - 28px), 31vw" alt={item.imageAlt} />
+                <RunningCardVisual product={item} sizes="(max-width: 700px) calc(100vw - 28px), 31vw" />
                 <div><p className="eyebrow">{item.sku}</p><h3><Link href={item.href}>{item.name}</Link></h3><Link className="running-text-link" href={item.href}>View development page</Link></div>
               </article>
             ))}</div>
