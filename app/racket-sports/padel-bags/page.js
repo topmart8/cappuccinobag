@@ -10,11 +10,11 @@ const pagePath = "/racket-sports/padel-bags";
 const imageBase = "/images/padel-bags";
 
 export const metadata = {
-  title: "Custom Padel Bags Collection | Racket Bags, Backpacks & Duffels",
-  description: "Explore custom padel racket bags, backpacks, duffels, totes and shoe bags. Compare storage, carry systems, materials and private-label design options.",
+  title: "Custom Padel Bags | Duffels, Backpacks, Totes & Sleeves",
+  description: "Compare OEM/ODM padel duffels, racket backpacks, court totes and sleeves. New custom production starts at 300 pieces per style. Samples are assessed separately.",
   alternates: { canonical: `${siteUrl}${pagePath}` },
   openGraph: {
-    title: "Custom Padel Bags Collection | Racket Bags, Backpacks & Duffels",
+    title: "Custom Padel Bags | Duffels, Backpacks, Totes & Sleeves",
     description: "Compare custom padel bag formats, storage layouts, carry systems and private-label design options for a focused product range.",
     url: `${siteUrl}${pagePath}`,
     type: "website",
@@ -22,12 +22,12 @@ export const metadata = {
       url: `${siteUrl}${imageBase}/02-padel-club-hero-lifestyle.png`,
       width: 1536,
       height: 1024,
-      alt: "Premium padel bag beside a modern padel court",
+      alt: "Black padel bag beside a padel court",
     }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Custom Padel Bags Collection | Racket Bags, Backpacks & Duffels",
+    title: "Custom Padel Bags | Duffels, Backpacks, Totes & Sleeves",
     description: "Explore custom padel bag formats and shortlist a product direction for your brand.",
     images: [`${siteUrl}${imageBase}/02-padel-club-hero-lifestyle.png`],
   },
@@ -50,6 +50,14 @@ const faqs = [
   {
     question: "What can be customized across a padel bag collection?",
     answer: "Material, colour, lining, pocket layout, racket and shoe storage, straps, hardware, zipper pulls, logo execution, labels and packaging can be reviewed against the selected format and target market.",
+  },
+  {
+    question: "What is the MOQ for new custom padel bags?",
+    answer: "Cappuccino Bag’s minimum for new custom production is 300 pieces per style. Different styles do not count toward one minimum. Sample requests are assessed separately against the brief.",
+  },
+  {
+    question: "How do I check racket and shoe fit before placing a bulk order?",
+    answer: "Provide the racket count and dimensions, shoe model and outer dimensions, and the rest of the equipment load. Check bag closure, racket removal and reinsertion, shoe separation and carry comfort on the same packed physical sample before approving the layout.",
   },
   {
     question: "How does a product shortlist become an OEM project?",
@@ -164,6 +172,16 @@ const formatComparison = [
   },
 ];
 
+const quoteLink = (format = "") =>
+  `/inquiry?product=Padel%20Bags${format ? `&format=${encodeURIComponent(format)}` : ""}`;
+
+const modelShortlist = [
+  ["PDB016", "Weekend duffel", "/products/weekend-padel-carryall-pdb016", "Wide-opening format for court gear and short trips. Confirm racket fit and the footwear layout on a loaded sample."],
+  ["PDB017", "Court Transit racket backpack", "/products/travel-padel-utility-backpack-pdb017", "Hands-free carry with a proposed full-height racket sleeve and removable footwear pouch. Packed EU 42 shoe and racket access is not yet verified."],
+  ["PDB014", "Women’s court tote", "/products/womens-lightweight-padel-tote-pdb014", "Court-to-everyday tote concept with a proposed horizontal racket sleeve. A fixed shoe compartment is not included in the concept."],
+  ["S005", "Racket sleeve", "/padel-accessories/custom-padel-racket-sleeve", "Compact racket carry with a reflective lining shown on the sample reference. Racket fit and thermal performance require testing."],
+];
+
 const productProof = ["Racket protection", "Shoe compartment", "Reinforced base", "Carry straps", "Zipper system", "Accessory storage"];
 
 const specifications = [
@@ -192,7 +210,7 @@ const comparisonChecks = [
 const manufacturingProof = [
   ["Carry-system review", `${imageBase}/06-comfort-carry-lifestyle.png`, 1122, 1402, "Padel backpack carry system shown in real court use"],
   ["Construction checking", "/images/padel/PDB001/real-sample-reference/PDB001-real-sample-zipper-and-interior.webp", 1400, 1400, "Physical padel bag sample zipper and interior construction reference"],
-  ["Sample confirmation", "/images/padel/PDB001/real-sample-reference/PDB001-real-sample-front-angle.webp", 1400, 1400, "Approved physical bag sample shown from the front angle"],
+  ["Sample confirmation", "/images/padel/PDB001/real-sample-reference/PDB001-real-sample-front-angle.webp", 1400, 1400, "Physical padel bag sample reference from the front angle"],
 ];
 
 const relatedLinks = [
@@ -210,7 +228,7 @@ const schemas = [
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     name: "Custom Padel Bags Collection",
-    headline: "Custom Padel Racket Bags, Backpacks, Duffels and Totes",
+    headline: "Custom Padel Bags for Brands, Clubs and Retailers",
     description: metadata.description,
     url: `${siteUrl}${pagePath}`,
     isPartOf: { "@type": "WebSite", name: "Cappuccino Bag", url: siteUrl },
@@ -248,16 +266,38 @@ export default function PadelBagsLandingPage() {
             <nav className={styles.breadcrumb} aria-label="Breadcrumb">
               <Link href="/">Home</Link><span aria-hidden="true">/</span><Link href="/custom-tennis-padel-racket-bags">Racket Sports</Link><span aria-hidden="true">/</span><span>Padel Bags</span>
             </nav>
-            <h1>Custom Padel Bags: Racket Bags, Backpacks &amp; Duffels</h1>
-            <p>Compare padel racket duffels, backpacks, totes, shoe bags and organizers by storage layout, carry system, materials and private-label design potential.</p>
+            <h1>Custom Padel Bags for Brands, Clubs and Retailers</h1>
+            <p>Cappuccino Bag is an OEM/ODM bag manufacturer in Guangzhou, China. Compare padel duffels, racket backpacks, court totes and accessories for private-label and club collections.</p>
+            <p><strong>New custom production: 300 pieces per style.</strong> Samples are assessed separately.</p>
             <p>Buying for a club, academy or event? <Link href="/padel-club-tournament-supply">Explore club collections, member welcome kits and tournament packs.</Link></p>
             <div className={styles.actions}>
-              <a className={styles.primaryButton} href="#padel-rfq">Request a Quote</a>
-              <a className={styles.secondaryButton} href="#product-programs">Explore Padel Bag Formats</a>
+              <Link className={styles.primaryButton} href={quoteLink()} prefetch={false}>Start a Padel Quote</Link>
+              <a className={styles.secondaryButton} href="#model-shortlist">Compare Four Models</a>
             </div>
           </div>
           <div className={styles.heroMedia}>
-            <Image src={`${imageBase}/02-padel-club-hero-lifestyle.png`} fill priority sizes="(max-width: 800px) 100vw, 52vw" alt="Premium padel bag beside a modern padel court" />
+            <Image src={`${imageBase}/02-padel-club-hero-lifestyle.png`} fill priority sizes="(max-width: 800px) 100vw, 52vw" alt="Black padel bag beside a padel court" />
+          </div>
+        </section>
+
+        <section className={`${styles.section} ${styles.comparisonSection}`} id="model-shortlist" aria-labelledby="padel-model-comparison">
+          <div className={styles.sectionIntro}>
+            <h2 id="padel-model-comparison">Compare Four Custom Padel Bag Models</h2>
+            <p>Use these development references to shortlist a format. Confirm final dimensions, materials and loaded fit on a physical sample before approving production.</p>
+          </div>
+          <div className={styles.programGrid}>
+            {modelShortlist.map(([model, label, href, decision]) => (
+              <article className={styles.program} key={model}>
+                <div className={styles.programCopy}>
+                  <h3>{model} · {label}</h3>
+                  <p>{decision}</p>
+                  <div className={styles.programProducts}>
+                    <Link href={href}>View {model} details</Link>
+                    <Link href={quoteLink(`${model} ${label}`)} prefetch={false}>Request a quote for {model}</Link>
+                  </div>
+                </div>
+              </article>
+            ))}
           </div>
         </section>
 
@@ -366,7 +406,7 @@ export default function PadelBagsLandingPage() {
             <div className={styles.sectionIntro}>
               <p className={styles.sectionLabel}>Materials &amp; design options</p>
               <h2>Shape the Collection Around Your Brand</h2>
-              <p>Compare material, branding, colour, storage and carry options after choosing the product format.</p>
+              <p>Compare fabric weight and hand feel, choose padding for the racket compartment, and specify footwear separation and carry straps. Recycled textiles, coatings and custom trims are options to review per project, not claims about every product.</p>
             </div>
             <div className={styles.customImages}>
               <Image src={`${imageBase}/05-1680d-material-zipper-detail.png`} width={1402} height={1122} sizes="(max-width: 800px) 100vw, 32vw" alt="1680D Oxford fabric, zipper and trim detail for a custom padel bag" />
@@ -392,7 +432,8 @@ export default function PadelBagsLandingPage() {
           <div className={styles.sectionIntro}>
             <p className={styles.sectionLabel}>Format comparison</p>
             <h2>Details to Compare Before Sampling</h2>
-            <p>Use the product images and checklist to decide which structure deserves a detailed factory review.</p>
+            <p>Review the brief and material swatches first. Then check the approved sample for closure, loaded fit, carry and branding before bulk production. Agree on the inspection and packing checklist with the factory.</p>
+            <p><Link href="/factory-trust-materials">See materials and factory evidence</Link> or <Link href="/quality-inspection-guide">review the quality inspection guide</Link>.</p>
           </div>
           <ol className={styles.qualityChecks}>
             {comparisonChecks.map(([title, description], index) => <li key={title}><span>{String(index + 1).padStart(2, "0")}</span><div><h3>{title}</h3><p>{description}</p></div></li>)}
@@ -426,8 +467,14 @@ export default function PadelBagsLandingPage() {
         <section className={`${styles.section} ${styles.rfqSection}`} id="padel-rfq">
           <div className={styles.rfqIntro}>
             <p className={styles.sectionLabel}>Product shortlist</p>
-            <h2>Turn Your Preferred Format Into a Project Brief</h2>
+            <h2>Request a Bulk Quote or a Sample Assessment</h2>
             <p>Tell us which format, storage layout, carry system and design direction you prefer. For factory capability, MOQ factors, sampling and QC, review the <Link href="/custom-padel-bag-manufacturer">padel bag manufacturer page</Link>.</p>
+            <p><strong>Bulk:</strong> New custom production starts at 300 pieces per style. Different styles cannot be combined to meet that minimum. <strong>Samples:</strong> Ask for a separate assessment and include your target model and fit requirements.</p>
+            <div className={styles.actions}>
+              <Link className={styles.primaryButton} href={quoteLink()} prefetch={false}>Request a Bulk Quote</Link>
+              <Link className={styles.secondaryButton} href={quoteLink("Sample assessment only; please include model and fit requirements")} prefetch={false}>Ask About a Sample</Link>
+            </div>
+            <p>The targets in the short form below are for project discussion only, not bulk order quantities below the stated minimum.</p>
             <div className={styles.contactLinks}>
               <a href="https://wa.me/8613928715568?text=Hello%20Cappuccino%20Bag.%20I%20need%20an%20OEM%20padel%20bag%20quote." target="_blank" rel="noopener noreferrer">WhatsApp <span aria-hidden="true">↗</span></a>
               <a href="mailto:info@cappuccinobag.net?subject=OEM%20Padel%20Bag%20RFQ">Email <span aria-hidden="true">↗</span></a>

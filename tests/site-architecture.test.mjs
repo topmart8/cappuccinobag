@@ -161,8 +161,10 @@ test("Padel PR B keeps three URLs but assigns distinct search-intent roles", asy
   assert.match(manufacturer, /How Buyers Develop Custom Padel Bags With a Manufacturer/);
   assert.match(manufacturer, /href="\/racket-sports\/padel-bags"/);
 
-  assert.match(collection, /title: "Custom Padel Bags Collection \| Racket Bags, Backpacks & Duffels"/);
-  assert.match(collection, /<h1>Custom Padel Bags: Racket Bags, Backpacks &amp; Duffels<\/h1>/);
+  assert.match(collection, /title: "Custom Padel Bags \| Duffels, Backpacks, Totes & Sleeves"/);
+  assert.match(collection, /<h1>Custom Padel Bags for Brands, Clubs and Retailers<\/h1>/);
+  assert.match(collection, /OEM\/ODM bag manufacturer in Guangzhou, China/);
+  assert.match(collection, /300 pieces per style/);
   assert.match(collection, /What Types of Custom Padel Bags Can Brands Develop\?/);
   assert.match(collection, /href="\/custom-padel-bag-manufacturer"/);
 
