@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import Script from "next/script";
+import ChristmasControls from "../components/ChristmasControls";
 import { renderWorkshopGallery } from "../lib/workshop-gallery";
 import { notFound } from "next/navigation";
 import {
@@ -204,7 +205,28 @@ function addHomePrioritySections(html) {
   const caseStudies = `<section class="section home-stage" id="case-studies"><div class="section-heading"><div><p class="eyebrow">Case Studies</p><h2>Selected Buyer Project Experience</h2></div><p>Anonymous examples are used because customer names and logos are not shown without authorization.</p></div><div class="case-grid"><article class="case-card"><h3>European Padel Brand</h3><p><strong>Program:</strong> Padel racket bag and multifunctional sports bag.</p><p><strong>Work:</strong> Racket compartment, shoe pocket, durable fabric, branding, storage layout and retail-ready packing.</p></article><article class="case-card"><h3>Dutch Hotel Group</h3><p><strong>Program:</strong> Multifunctional backpack and trolley luggage.</p><p><strong>Work:</strong> Brand color matching, logo details, travel structure, packing confirmation and bulk production support.</p></article><article class="case-card"><h3>Wallet &amp; RFID Gift Set</h3><p><strong>Program:</strong> Wallets, RFID card holders and gift sets.</p><p><strong>Work:</strong> Logo, gift box packaging, RFID protection, color matching and retail-ready labels.</p></article></div><a class="home-all-products" href="/case-studies">Explore more case studies</a></section>`;
   const materials = `<section class="section home-stage home-materials" id="material-capabilities"><div class="section-heading"><div><p class="eyebrow">Material Capabilities</p><h2>Material Options Selected for Each Project</h2></div><p>Recycled polyester, recycled nylon, vegan leather, apple leather, pineapple-based materials, washable kraft paper, Alcantara and genuine leather can be reviewed against the product brief.</p></div><p class="home-material-note">Certified or documented material options are subject to the selected supplier, material batch and project requirements.</p><a class="home-text-link" href="/recycled-material-bags">Review material directions</a></section>`;
   const projectCta = `<section class="inquiry-section home-stage home-project-cta" id="project-cta"><div class="inquiry-copy"><p class="eyebrow">RFQ / Project Brief</p><h2>Start Your Custom Bag Project</h2><p>Share the product category, target quantity, dimensions, material direction, branding, packaging and timeline for a practical development review.</p></div><div class="home-project-actions"><a class="btn btn-primary" href="/inquiry">Start Your Custom Bag Project</a><a class="btn btn-secondary" href="/products">Explore Product Collections</a></div></section>`;
-  const homepage = `${hero}${buyerPaths}${featuredProducts}${factoryProof}${caseStudies}${materials}${projectCta}`;
+  const christmasFilm = `<section id="christmas-2026" aria-labelledby="cb-holiday-title">
+    <div class="cb-holiday-wrap">
+      <div class="cb-holiday-copy">
+        <p class="cb-holiday-season">Cappuccino &nbsp; / &nbsp; Christmas 2026</p>
+        <h2 id="cb-holiday-title">A Christmas<br>of <em>Dreams</em></h2>
+        <p>To the brands and makers who grew with us this year, thank you. Merry Christmas from our team.</p>
+        <a class="cb-holiday-play" href="/videos/christmas-2026/craft.mp4" aria-haspopup="dialog"><span aria-hidden="true">▶</span> Watch the film <small>0:15</small></a>
+      </div>
+      <div class="cb-holiday-frame">
+        <video muted loop playsinline preload="none" width="1920" height="1080" poster="/videos/christmas-2026/poster.webp" data-src="/videos/christmas-2026/banner.mp4" aria-label="A Christmas greeting, our bags and a look at pattern cutting and hand stitching"></video>
+        <button type="button" class="cb-holiday-toggle" hidden>Play preview</button>
+      </div>
+    </div>
+    <dialog aria-label="Cappuccino Christmas film">
+      <form method="dialog"><button type="submit" aria-label="Close film" autofocus>Close &nbsp; &#215;</button></form>
+      <video controls playsinline preload="none" aria-label="Cappuccino Christmas film, 15 seconds">
+        <track kind="captions" src="/videos/christmas-2026/en.vtt" srclang="en" label="English">
+        <track kind="subtitles" src="/videos/christmas-2026/zh.vtt" srclang="zh" label="简体中文">
+      </video>
+    </dialog>
+  </section>`;
+  const homepage = `${hero}${christmasFilm}${buyerPaths}${featuredProducts}${factoryProof}${caseStudies}${materials}${projectCta}`;
   return html.replace(/<main\b[^>]*>[\s\S]*?<\/main>/i, `<main id="top">${homepage}</main>`);
 }
 
@@ -573,6 +595,7 @@ export async function StaticSitePage({ params }) {
         />
       ))}
       <div dangerouslySetInnerHTML={{ __html: html }} />
+      {slug.length === 0 && <ChristmasControls />}
       <Script src="/site/assets/script.js" strategy="afterInteractive" />
     </>
   );

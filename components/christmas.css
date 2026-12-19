@@ -1,0 +1,99 @@
+#christmas-2026 {
+  scroll-margin-top: 86px;
+  color: #fff9ef;
+  background: radial-gradient(ellipse at 75% 15%, #1b392d, transparent 65%), #081e17;
+}
+.cb-holiday-wrap {
+  width: min(1180px, 91%);
+  margin: 0 auto;
+  padding: clamp(42px, 5vw, 76px) 0;
+  display: grid;
+  grid-template-columns: 35fr 65fr;
+  gap: 5%;
+  align-items: center;
+}
+#christmas-2026 .cb-holiday-season {
+  color: #eac992;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  margin: 0 0 20px;
+}
+#cb-holiday-title {
+  font: normal clamp(44px, 5vw, 76px)/.99 Georgia, serif;
+  letter-spacing: -.035em;
+  margin: 0 0 20px;
+  color: #fff9ef;
+}
+#cb-holiday-title em { color: #edd09b; }
+.cb-holiday-copy > p:not(.cb-holiday-season) {
+  max-width: 36ch;
+  color: #e0e6dc;
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 0 0 24px;
+}
+#christmas-2026 .cb-holiday-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  background: #f3dbad;
+  border-radius: 4px;
+  padding: 14px 20px;
+  color: #0c241a;
+  font: 650 15px/1.4 var(--font-inter), sans-serif;
+  text-decoration: none;
+}
+.cb-holiday-play small { font: 500 13px/1.2 var(--font-inter), sans-serif; }
+#christmas-2026 .cb-holiday-play:hover { background: #fff4dc; }
+.cb-holiday-frame {
+  position: relative;
+  min-width: 0;
+  background: #041009;
+  box-shadow: 0 18px 52px #0004;
+}
+.cb-holiday-frame video { display: block; width: 100%; height: auto; aspect-ratio: 16/9; }
+#christmas-2026 button {
+  color: #fff;
+  background: #06100bdf;
+  border: 1px solid #fff6;
+  border-radius: 4px;
+  cursor: pointer;
+  padding: 10px 14px;
+  font: 500 13px/1.4 var(--font-inter), sans-serif;
+}
+.cb-holiday-toggle { position: absolute; left: 10px; bottom: 10px; }
+#christmas-2026 :focus-visible { outline: 3px solid #ffde9b; outline-offset: 3px; }
+#christmas-2026 dialog {
+  padding: 0;
+  border: 0;
+  margin: auto;
+  width: min(94vw, 49vh, 480px);
+  width: min(94vw, 49dvh, 480px);
+  max-height: 100dvh;
+  background: #02110a;
+  color: #fff;
+}
+#christmas-2026 dialog::backdrop { background: #020b08ed; }
+#christmas-2026 dialog video { display: block; width: 100%; aspect-ratio: 9/16; }
+#christmas-2026 dialog form { display: flex; justify-content: flex-end; margin: 0; padding: 3px; }
+#christmas-2026 dialog form button { border: none; }
+html:has(#christmas-2026 dialog[open]) { overflow: hidden; }
+/* Leave the site's fixed quote controls clear of the moving picture. */
+@media (min-width: 941px) {
+  .cb-holiday-wrap {
+    width: min(1180px, calc(95% - 244px));
+    margin-right: max(244px, calc(50% - 590px));
+    grid-template-columns: minmax(265px, 35fr) 65fr;
+    gap: 4%;
+  }
+  #cb-holiday-title { font-size: clamp(45px, 4.4vw, 74px); }
+}
+@media (max-width: 800px) {
+  .cb-holiday-wrap { grid-template-columns: 1fr; gap: 26px; width: calc(100% - 36px); }
+  .cb-holiday-copy { text-align: center; }
+  .cb-holiday-copy > p:not(.cb-holiday-season) { margin-inline: auto; }
+  #christmas-2026 .cb-holiday-season { font-size: 10px; }
+  #christmas-2026 .cb-holiday-toggle { padding: 7px 10px; font-size: 12px; }
+}
