@@ -188,14 +188,22 @@ test("Padel manufacturing proof videos have real posters, lazy sources and visib
     source("public/site/assets/script.js"),
   ]);
   assert.equal((manufacturer.match(/<video /g) || []).length, 2);
-  assert.equal((factory.match(/<video /g) || []).length, 3);
-  for (const [page, expectedCount] of [[manufacturer, 2], [factory, 3]]) {
-    assert.equal((page.match(/poster="/g) || []).length, expectedCount);
-    assert.equal((page.match(/data-video-src="/g) || []).length, expectedCount);
-    assert.equal((page.match(/proof-video-fallback/g) || []).length, expectedCount);
+  assert.equal((factory.match(/<video /g) || []).length, 8);
+  for (const [page, existingProofCount, addedNativeCount] of [[manufacturer, 2, 0], [factory, 3, 5]]) {
+    assert.equal((page.match(/poster="/g) || []).length, existingProofCount + addedNativeCount);
+    assert.equal((page.match(/data-video-src="/g) || []).length, existingProofCount);
+    assert.equal((page.match(/proof-video-fallback/g) || []).length, existingProofCount);
     assert.doesNotMatch(page, /<video[^>]+autoplay/);
+  }
+  const addedVideos = factory.match(/<video src="\/assets\/factory-development-20261219\/[\s\S]*?<\/video>/g) || [];
+  assert.equal(addedVideos.length, 5);
+  for (const video of addedVideos) {
+    assert.match(video, /controls muted playsinline preload="none"/);
+    assert.match(video, /<track kind="descriptions"[^>]+srclang="en"/);
+    assert.match(video, /aria-describedby="[^"]+"/);
   }
   assert.match(styles, /\.proof-video-frame\.is-unavailable \.proof-video-fallback\{display:block\}/);
   assert.match(client, /function markProofVideoUnavailable/);
   assert.match(client, /source\.addEventListener\("error"/);
 });
+
