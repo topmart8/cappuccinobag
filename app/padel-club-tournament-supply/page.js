@@ -68,6 +68,10 @@ export default function PadelClubTournamentSupply() {
       <section className={styles.section} id="programmes">
         <p className={styles.eyebrow}>Three buying scenarios</p><h2>Start with the programme.</h2><p className={styles.intro}>Choose the recipient, contents and budget before choosing the bag. These are configurable development proposals, not stocked kits.</p>
         <div className={styles.programGrid}>{programs.map(p => <article key={p.number} className={styles.program}><span className={styles.number}>{p.number}</span><h3>{p.name}</h3><p className={styles.subtitle}>{p.subtitle}</p><p>{p.items}</p><p className={styles.planning}>{p.planning}</p><Link href={rfq(p.brief)}>Discuss this programme →</Link></article>)}</div>
+        <figure style={{ marginTop: 24 }}>
+          <Image src="/images/padel/club-tournament-team-cappuccino-bags.webp" width={1920} height={1081} sizes="(max-width: 1400px) 90vw, 1260px" alt="Padel players on a blue court with a Cappuccino duffel and backpack in the foreground" />
+          <figcaption>Digital composite. We added the two Cappuccino bags to this club photo to illustrate custom branding.</figcaption>
+        </figure>
       </section>
 
       <section className={styles.section} id="products"><p className={styles.eyebrow}>A focused first range</p><h2>Four formats. Clear roles.</h2><p className={styles.intro}>Develop each style to your brief and coordinate the materials, trims and approved artwork. Product pages include internal layouts and detail views.</p>
