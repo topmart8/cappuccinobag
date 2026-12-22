@@ -287,6 +287,30 @@ img {
   top: 14px;
 }
 
+/* Shared and Padel headers use the same accessible home link. */
+@supports (mask-image: url("")) or (-webkit-mask-image: url("")) {
+  header a[href="/"][aria-label="Cappuccino Bag home"] {
+    color: inherit;
+    height: 48px;
+    margin-block: -9px;
+  }
+
+  header a[href="/"][aria-label="Cappuccino Bag home"] > span {
+    display: none;
+  }
+
+  header a[href="/"][aria-label="Cappuccino Bag home"]::before {
+    content: "";
+    display: block;
+    flex: none;
+    width: 108px;
+    height: 100%;
+    background-color: currentColor;
+    -webkit-mask: url("/images/cappuccino-lockup.svg") center / contain no-repeat;
+    mask: url("/images/cappuccino-lockup.svg") center / contain no-repeat;
+  }
+}
+
 .desktop-nav {
   display: flex;
   align-items: center;
