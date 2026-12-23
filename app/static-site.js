@@ -273,6 +273,13 @@ function addProductExpansionLinks(html, pageSlug) {
   if (travelPages.has(pageSlug)) {
     cards = [productExpansionCards.laptopTravel, productExpansionCards.wheeled, productExpansionCards.adventure, productExpansionCards.coolerTote];
   }
+  if (pageSlug === "custom-travel-backpacks-weekender-bags") {
+    cards = cards.map((card) => card
+      .replace("<h3>Waterproof Wheeled Gear Bag</h3>", "<h3>Wheeled Gear Bag Development</h3>")
+      .replace('alt="Original waterproof wheeled gear bag concepts"', 'alt="Wheeled gear bag development concept"')
+      .replace("<h3>Waterproof Adventure Duffel</h3>", "<h3>Adventure Duffel Development</h3>")
+      .replace('alt="Original waterproof adventure duffel concept"', 'alt="Adventure duffel development concept"'));
+  }
   if (!cards.length || html.includes('id="product-expansion"')) return html;
 
   const section = `<style>.expansion-section{background:#fff8ee}.expansion-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.expansion-card{overflow:hidden;background:#fff;border:1px solid #e6d5c3;border-radius:16px;box-shadow:0 12px 34px rgba(65,42,27,.09)}.expansion-card img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}.expansion-card>div{padding:22px}.expansion-card h3{margin:4px 0 10px}.expansion-card a{color:#6f452d;font-weight:800;text-decoration:underline;text-underline-offset:3px}@media(max-width:820px){.expansion-grid{grid-template-columns:1fr}.expansion-card{max-width:620px;margin:0 auto}}</style><section class="section expansion-section" id="product-expansion"><div class="section-head section-heading"><p class="eyebrow">New OEM/ODM Development Concepts</p><h2>Outdoor, Insulated and Travel Gear</h2><p>Original product directions for brands, teams, hospitality buyers and travel programs. Final specifications are confirmed during sampling.</p></div><div class="expansion-grid">${cards.join("")}</div></section>`;
