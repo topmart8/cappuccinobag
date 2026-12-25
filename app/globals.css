@@ -2146,3 +2146,44 @@ body:has(.quote-float) .analytics-settings{
   font-size: 12px;
   line-height: 1.4;
 }
+
+/* Original 20-second Padel brand film: scoped, no autoplay. */
+#padel-brand-film {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  grid-template-areas: "player copy";
+  align-items: center;
+  gap: clamp(22px, 4vw, 62px);
+}
+#padel-brand-film .padel-brand-film-copy { grid-area: copy; }
+#padel-brand-film .padel-brand-film-copy h2 {
+  margin: 0 0 16px;
+  color: #10261c;
+  font-size: clamp(28px, 3.5vw, 48px);
+  line-height: 1.09;
+}
+#padel-brand-film .padel-brand-film-duration {
+  font-size: 14px;
+  font-weight: 650;
+}
+#padel-brand-film .padel-brand-film-player {
+  grid-area: player;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  min-width: 0;
+  background: #10261c;
+  border-radius: 12px;
+}
+@media (max-width: 900px) {
+  #padel-brand-film {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "copy" "player";
+  }
+}
+@media (min-width: 621px) and (max-width: 900px) {
+  #padel-brand-film .padel-brand-film-player {
+    max-width: calc(100% - 245px);
+  }
+}
