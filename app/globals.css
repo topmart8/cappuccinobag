@@ -2124,3 +2124,25 @@ body:has(.quote-float) .analytics-settings{
   #home-hero.padel-court-hero .hero-actions .btn {width:100%;min-height:46px;padding:12px 14px}
   #home-hero.padel-court-hero .court-credit {margin-top:11px}
 }
+
+/* SITE01 Padel ecosystem: approved original concept images only. */
+#padel-brand-planning .padel-ecosystem-visual {
+  margin: 0 0 18px;
+  width: 100%;
+  min-width: 0;
+}
+#padel-brand-planning .padel-ecosystem-visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  background: #f3f1eb;
+  border-radius: 6px;
+}
+#padel-brand-planning .padel-ecosystem-visual figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
