@@ -19,7 +19,7 @@ const routes = [
   { path: "/blog/canton-fair-custom-bag-factory-visit-guangzhou", priority: 0.84, updated: "2026-10-15" },
   { path: "/", priority: 1.0 },
   { path: "/custom-padel-bag-manufacturer", priority: 0.95, updated: "2026-11-21" },
-  { path: "/racket-sports/padel-bags", priority: 0.98, updated: "2026-11-04" },
+  { path: "/racket-sports/padel-bags", priority: 0.98, updated: "2026-12-26" },
   { path: "/products", priority: 0.9 },
   { path: "/golf-bags", priority: 0.75, updated: "2026-11-01" },
   { path: "/products/court-lifestyle-tote-development-sample", priority: 0.92, updated: "2026-10-02" },
@@ -131,7 +131,7 @@ const routes = [
 export default function sitemap() {
   const dynamicRoutes = [
     ...hybridProductEntries.map((product) => ({ path: `/products/${product.slug}`, priority: 0.95, updated: product.updated })),
-    ...Object.keys(hybridPadelArticles).map((slug) => ({ path: `/blog/${slug}`, priority: 0.84 })),
+    ...Object.keys(hybridPadelArticles).map((slug) => ({ path: `/blog/${slug}`, priority: 0.84, updated: hybridPadelArticles[slug].updated })),
     ...Object.keys(techGiftArticles).map((slug) => ({ path: `/blog/${slug}`, priority: 0.84, updated: "2026-08-13" })),
     ...runningProducts.map((product) => ({ path: product.href, priority: 0.9 })),
     ...runningArticles.map((article) => ({ path: `/running-guides/${article.slug}/`, priority: 0.84 })),

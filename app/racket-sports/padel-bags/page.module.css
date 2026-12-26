@@ -552,3 +552,22 @@
 @media (prefers-reduced-motion: reduce) {
   .page * { scroll-behavior: auto !important; }
 }
+
+/* Women's Padel concept collection: light, mobile-first, no automatic viewer or video preload. */
+.womensDraftStory { scroll-margin-top: 100px; }
+.womensDraftStory article { border-top: 1px solid rgba(80,90,80,.2); padding: 28px 0; scroll-margin-top: 100px; }
+.womensDraftStory h3 { margin: 0 0 12px; }
+.womensDraftStory h4 { margin: 20px 0 6px; }
+.womensDraftGrid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; margin: 12px 0 24px; }
+.womensDraftGrid figure { margin: 0; min-width: 0; }
+.womensDraftGrid img { display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:contain; background:#f5f2ec; border-radius:5px; }
+.womensDraftGrid figcaption { font-size: 13px; margin-top: 6px; line-height:1.45; }
+.womensDraftColours { grid-template-columns: repeat(5,minmax(0,1fr)); }
+.womensDraftAnchors { display:flex; gap:12px; flex-wrap:wrap; margin:15px 0; }
+.womensMedia { max-width:760px; margin:16px 0 24px; }
+.womensMedia video { display:block; width:100%; height:auto; aspect-ratio:4/3; background:#f4f1eb; border-radius:5px; }
+.womensMedia p { font-size:13px; margin:9px 0 12px; }
+.womensCompare { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:16px 0; }
+.womensCompare > div,.womensBuyerNotes { padding:16px; border:1px solid rgba(80,90,80,.23); border-radius:5px; }
+.womensCompare p { margin:8px 0 0; }
+@media(max-width:680px){.womensDraftGrid,.womensDraftColours{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.womensCompare{grid-template-columns:1fr}.womensMedia .actions{gap:10px}.womensMedia .actions a{width:100%}}
