@@ -3,6 +3,7 @@ import Link from "next/link";
 import SiteFooter from "../../../components/SiteFooter";
 import PadelHeader from "./PadelHeader";
 import PadelRfqForm from "./PadelRfqForm";
+import WomensPadelConcepts from "./WomensPadelConcepts";
 import styles from "./page.module.css";
 
 const siteUrl = "https://www.cappuccinobag.com";
@@ -254,6 +255,7 @@ export default function PadelBagsLandingPage() {
             <div className={styles.actions}>
               <a className={styles.primaryButton} href="#padel-rfq">Request a Quote</a>
               <a className={styles.secondaryButton} href="#product-programs">Explore Padel Bag Formats</a>
+              <a className={styles.secondaryButton} href="#women-padel-story">2027 Women’s Concepts · 3D &amp; colour</a>
             </div>
           </div>
           <div className={styles.heroMedia}>
@@ -312,6 +314,8 @@ export default function PadelBagsLandingPage() {
             ))}
           </div>
         </section>
+
+        <WomensPadelConcepts />
 
         <section className={`${styles.section} ${styles.comparisonSection}`} aria-labelledby="padel-format-comparison">
           <div className={styles.sectionIntro}>
