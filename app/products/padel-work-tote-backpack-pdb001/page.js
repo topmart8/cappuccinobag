@@ -234,6 +234,19 @@ export default function Pdb001ProductPage() {
           <article><h2>What must be verified?</h2><p>Laptop and racket fit should be confirmed through a physical sample because usable internal dimensions vary with padding and construction.</p></article>
         </section>
 
+        <section id="pdb001-logo-studio" className="pdb001-section" aria-labelledby="pdb001-logo-studio-heading">
+          <div className="pdb001-heading">
+            <p className="eyebrow">Interactive 3D branding preview</p>
+            <h2 id="pdb001-logo-studio-heading">Customize your logo on the PDB001 concept model</h2>
+            <p>Rotate the bag and preview colour, logo size, placement and finishes such as flat printing, embroidery and debossing. The preview uses nominal model dimensions; physical placement, materials and workmanship must be confirmed on the approved sample.</p>
+            <p>Use only artwork you are authorized to use. The artwork stays in your browser; download your design settings and include them with an existing project inquiry. No artwork is uploaded or production order submitted by the preview.</p>
+          </div>
+          <div className="hero-actions">
+            <a className="btn btn-primary" href="/models/pdb001-logo-studio.html">Open 3D Logo Studio</a>
+            <Link className="btn btn-secondary dark" href={inquiryUrl}>Request a Quote</Link>
+          </div>
+        </section>
+
         <section className="pdb001-section">
           <div className="pdb001-heading"><p className="eyebrow">B2B Procurement Snapshot</p><h2>Verified PDB001 sourcing reference</h2><p>Exact fit and commercial terms are confirmed against the approved project brief and physical sample.</p></div>
           <dl className="pdb001-specs">{procurementSnapshot.map(([term, value]) => <div key={term}><dt>{term}</dt><dd>{value}</dd></div>)}</dl>
