@@ -221,21 +221,19 @@ function addHomePrioritySections(html) {
   const christmasFilm = `<section id="christmas-2026" aria-labelledby="cb-holiday-title">
     <div class="cb-holiday-wrap">
       <div class="cb-holiday-copy">
-        <p class="cb-holiday-season">Cappuccino &nbsp; / &nbsp; Christmas 2026</p>
-        <h2 id="cb-holiday-title">A Christmas<br>of <em>Dreams</em></h2>
-        <p>To the brands and makers who grew with us this year, thank you. Merry Christmas from our team.</p>
-        <a class="cb-holiday-play" href="/videos/christmas-2026/craft.mp4" aria-haspopup="dialog"><span aria-hidden="true">▶</span> Watch the film <small>0:15</small></a>
+        <p class="cb-holiday-season">Cappuccino &nbsp; / &nbsp; New Year 2027</p>
+        <h2 id="cb-holiday-title">Happy New Year<br><em>2027</em></h2>
+        <p>Wishing you a successful and inspiring 2027.</p>
+        <a class="cb-holiday-play" href="/videos/new-year-2027/craft.mp4" aria-haspopup="dialog"><span aria-hidden="true">▶</span> Watch the film <small>0:15</small></a>
       </div>
       <div class="cb-holiday-frame">
-        <video muted loop playsinline preload="none" width="1920" height="1080" poster="/videos/christmas-2026/poster.webp" data-src="/videos/christmas-2026/banner.mp4" aria-label="A Christmas greeting, our bags and a look at pattern cutting and hand stitching"></video>
+        <video muted loop playsinline preload="none" width="1920" height="1080" poster="/videos/new-year-2027/banner.webp" data-src="/videos/new-year-2027/banner.mp4" aria-label="Happy New Year 2027, with a PDB001 sample, paper prototype and sewing workshop"></video>
         <button type="button" class="cb-holiday-toggle" hidden>Play preview</button>
       </div>
     </div>
-    <dialog aria-label="Cappuccino Christmas film">
+    <dialog aria-label="Cappuccino New Year film">
       <form method="dialog"><button type="submit" aria-label="Close film" autofocus>Close &nbsp; &#215;</button></form>
-      <video controls playsinline preload="none" aria-label="Cappuccino Christmas film, 15 seconds">
-        <track kind="captions" src="/videos/christmas-2026/en.vtt" srclang="en" label="English">
-        <track kind="subtitles" src="/videos/christmas-2026/zh.vtt" srclang="zh" label="简体中文">
+      <video poster="/videos/new-year-2027/craft.webp" controls playsinline preload="none" aria-label="Cappuccino New Year film, 15 seconds">
       </video>
     </dialog>
   </section>`;
