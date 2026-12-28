@@ -133,10 +133,12 @@ test("Manufacturer, Factory Proof and Resources form a scoped Padel evidence pat
   assert.doesNotMatch(manufacturer, /href="#padel-bag-manufacturer-faq"/);
   for (const asset of [
     "/assets/cappuccino-original-padel-technical-bag-v1.png",
-    "/assets/videos/cappuccino-bag-sample-development.mp4",
+    "/assets/padel-development-review/padel-sample-development-public.mp4",
     "/videos/cappuccino-factory-bulk-production-website-16x9-720p-web-optimized.mp4",
-    "/assets/padel-real-samples/hero-racket-bag-sample.jpg",
+    "/assets/padel-development-review/black-padel-product.jpg",
   ]) assert.match(`${manufacturer}${factory}`, new RegExp(asset.replaceAll("/", "\\/")));
+  assert.match(factory, /padel-sample-review-short\.mp4/);
+  assert.doesNotMatch(manufacturer + factory, /cappuccino-bag-sample-development\.mp4|cappuccino-private-label-bag-craftsmanship-website-16x9\.mp4/);
   assert.doesNotMatch(manufacturer, /uk-client|gary|etsy|padel circulo|\bNDA\b/i);
   for (const page of [manufacturer, factory, resources]) {
     assert.match(page, /\/racket-sports\/padel-bags/);

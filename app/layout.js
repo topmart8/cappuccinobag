@@ -4,6 +4,7 @@ import { Inter, Montserrat } from "next/font/google";
 import BrandWhatsAppButton from "../components/BrandWhatsAppButton";
 import AttributionTracker from "../components/AttributionTracker";
 import SiteMotion from "../components/SiteMotion";
+import SiteMediaProtection from "../components/SiteMediaProtection";
 import AnalyticsProvider from "../components/analytics/AnalyticsProvider";
 
 const inter = Inter({
@@ -77,6 +78,7 @@ export default function RootLayout({ children }) {
         />
         {children}
         <SiteMotion />
+        <SiteMediaProtection />
         <BrandWhatsAppButton />
       </body>
     </html>
