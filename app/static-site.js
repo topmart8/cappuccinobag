@@ -5,6 +5,8 @@ import ChristmasControls from "../components/ChristmasControls";
 import { renderWorkshopGallery } from "../lib/workshop-gallery";
 import { notFound } from "next/navigation";
 import {
+  cappuccinoLinkedInUrl,
+  cappuccinoSocialProfiles,
   footerNavigation,
   moreCollectionsNavigation,
   primaryNavigation,
@@ -149,6 +151,9 @@ function readStaticPage(slug = []) {
   if (pageSlug === "factory-trust-materials") {
     rendered = rendered.replace("<!-- CAPPUCCINO_WORKSHOP_GALLERY -->", renderWorkshopGallery({ priority: true }));
   }
+  if (["about-us", "contact"].includes(pageSlug)) {
+    rendered = rendered.replace(/<\/main>/i, `<section class="section"><p><a href="${cappuccinoLinkedInUrl}" target="_blank" rel="noopener noreferrer">Follow Cappuccino Bag on LinkedIn for product development news.</a></p></section></main>`);
+  }
   return applySharedNavigation(normalizeRenderedLinks(rendered));
 }
 
@@ -180,9 +185,15 @@ function renderSharedHeader() {
   return `<header class="site-header"><a class="brand" href="/" aria-label="Cappuccino Bag home"><span class="brand-mark" aria-hidden="true"></span><span>Cappuccino Bag</span></a><nav class="desktop-nav" aria-label="Main navigation">${renderLinks(primaryNavigation)}${more}${renderLinks(utilityNavigation)}</nav><a class="header-cta" href="/inquiry">Request a Quote</a><details class="mobile-menu"><summary aria-label="Open mobile navigation"><span></span><span></span></summary><nav aria-label="Mobile navigation">${renderLinks(primaryNavigation)}<details class="nav-more nav-more-mobile"><summary>More Collections</summary><div class="nav-more-links">${renderLinks(moreCollectionsNavigation)}</div></details>${renderLinks(utilityNavigation)}</nav></details></header>`;
 }
 
+function renderSocialFooter() {
+  if (!cappuccinoSocialProfiles.length) return "";
+  const links = cappuccinoSocialProfiles.map((profile) => `<a href="${profile.url}" target="_blank" rel="noopener noreferrer" aria-label="Cappuccino on ${profile.label}" style="display:inline-flex;align-items:center;gap:.4rem;min-height:44px"><span aria-hidden="true" style="border:1px solid currentColor;border-radius:4px;padding:.1em .25em">${profile.icon}</span>${profile.label}</a>`).join("");
+  return `<div style="margin-top:1rem"><strong style="display:block;margin-bottom:.5rem">Follow Cappuccino</strong><nav aria-label="Cappuccino official social media" style="display:flex;flex-wrap:wrap;gap:.75rem">${links}</nav></div>`;
+}
+
 function renderSharedFooter() {
   const groups = footerNavigation.map((group) => `<section><h2>${group.title}</h2><nav aria-label="${group.title} footer navigation">${renderLinks(group.links)}</nav></section>`).join("");
-  return `<footer class="site-footer site-footer-unified"><div class="footer-brand"><strong>Cappuccino Bag</strong><p>Custom padel, racket sports, outdoor and functional bag manufacturing for global brands.</p><p class="footer-legal">Guangzhou Cappuccino Leather Handbag Co., Ltd.</p><a href="mailto:info@cappuccinobag.net">info@cappuccinobag.net</a></div><div class="footer-groups">${groups}</div></footer>`;
+  return `<footer class="site-footer site-footer-unified"><div class="footer-brand"><strong>Cappuccino Bag</strong><p>Custom padel, racket sports, outdoor and functional bag manufacturing for global brands.</p><p class="footer-legal">Guangzhou Cappuccino Leather Handbag Co., Ltd.</p><a href="mailto:info@cappuccinobag.net">info@cappuccinobag.net</a>${renderSocialFooter()}</div><div class="footer-groups">${groups}</div></footer>`;
 }
 
 function applySharedNavigation(html) {
@@ -434,7 +445,9 @@ function extractMetadata(html, slug = []) {
       .replace(/\s*Keywords include[^.]*\.?/i, "")
       .replaceAll("Cappuccino Bags", "Cappuccino Bag"),
     canonical: normalizePublicUrl(decodeHtmlEntities(canonicalMatch?.[1]?.trim() || "") || fallbackCanonical),
-    ogImage: decodeHtmlEntities(ogImageMatch?.[1]?.trim() || ""),
+    ogImage: decodeHtmlEntities(ogImageMatch?.[1]?.trim() || "")
+      || (["about-us", "contact", "inquiry"].includes(pageSlug)
+        ? "https://www.cappuccinobag.com/assets/cappuccino-racquet-bag-lifestyle.jpg" : ""),
     ogType: decodeHtmlEntities(ogTypeMatch?.[1]?.trim() || "website")
   };
 }
@@ -456,11 +469,16 @@ function extractJsonLdScripts(html, { excludeFaqPage = false } = {}) {
         const removeUnsupportedClaims = (value) => {
           if (Array.isArray(value)) return value.map(removeUnsupportedClaims);
           if (!value || typeof value !== "object") return value;
-          return Object.fromEntries(
+          const cleaned = Object.fromEntries(
             Object.entries(value)
               .filter(([key]) => !["makesOffer", "offers", "aggregateRating", "review", "ratingValue", "price", "priceCurrency", "availability"].includes(key))
               .map(([key, child]) => [key, removeUnsupportedClaims(child)])
           );
+          if (value["@type"] === "Organization" && value["@id"] === "https://www.cappuccinobag.com/#organization") {
+            const existing = Array.isArray(cleaned.sameAs) ? cleaned.sameAs : cleaned.sameAs ? [cleaned.sameAs] : [];
+            cleaned.sameAs = [...new Set([...existing, ...cappuccinoSocialProfiles.map((p) => p.url)])];
+          }
+          return cleaned;
         };
         return JSON.stringify(removeUnsupportedClaims(visibleSchema));
       } catch {
