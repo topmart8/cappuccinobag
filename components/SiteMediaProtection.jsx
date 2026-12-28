@@ -23,12 +23,20 @@ export default function SiteMediaProtection() {
           el.setAttribute("controlslist", [...tokens].join(" "));
         }
       });
-      document.querySelectorAll("a[download], .proof-video-fallback a, .fd-transcript a").forEach(a => {
+      document.querySelectorAll("a[href]").forEach(a => {
         if (a.closest(editable)) return;
         try {
           const u = new URL(a.getAttribute("href") || "", location.href);
           if (u.origin === location.origin && /\.(mp4|webm|mov|jpg|jpeg|png|webp|avif|gif)$/i.test(u.pathname)) {
-            a.hidden = true;
+            // Preserve visual gallery images in place; remove raw-file navigation only.
+            if (a.querySelector("img,picture")) {
+              a.removeAttribute("href");
+              a.removeAttribute("target");
+              a.removeAttribute("aria-label");
+              a.style.cursor = "default";
+            } else {
+              a.hidden = true;
+            }
           }
         } catch {}
       });
