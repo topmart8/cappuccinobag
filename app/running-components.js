@@ -2,6 +2,7 @@ import Image from "next/image";
 import NextLink from "next/link";
 import { PadelFooter, PadelHeader } from "./padel-components";
 import {
+  isRunningPhotoWithheld,
   runningCollections,
   runningCollectionUrl,
   runningWhatsappUrl,
@@ -69,18 +70,18 @@ export function RunningNavCards() {
   );
 }
 
+export function RunningCardVisual({ product, sizes, priority = false }) {
+  if (isRunningPhotoWithheld(product)) {
+    return <p className="running-notice">Verified sample photography pending.</p>;
+  }
+  return <Image src={product.image} width={1200} height={900} sizes={sizes} alt={product.imageAlt} priority={priority} />;
+}
+
 export function ProductCard({ product, priority = false }) {
   return (
     <article className="running-product-card">
       <Link href={product.href} aria-label={`View ${product.sku} ${product.name}`}>
-        <Image
-          src={product.image}
-          width={1200}
-          height={900}
-          sizes="(max-width: 660px) calc(100vw - 28px), (max-width: 1000px) 46vw, 31vw"
-          alt={product.imageAlt}
-          priority={priority}
-        />
+        <RunningCardVisual product={product} sizes="(max-width: 660px) calc(100vw - 28px), (max-width: 1000px) 46vw, 31vw" priority={priority} />
       </Link>
       <div>
         <p className="eyebrow">{product.sku} · {product.collection}</p>
