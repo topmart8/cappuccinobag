@@ -244,7 +244,7 @@ function addHomePrioritySections(html) {
     </div>
     <dialog aria-label="Cappuccino New Year film">
       <form method="dialog"><button type="submit" aria-label="Close film" autofocus>Close &nbsp; &#215;</button></form>
-      <video poster="/videos/new-year-2027/padel-greeting-poster.jpg" controls playsinline preload="none" width="720" height="1280" aria-label="Cappuccino New Year greeting, 18 seconds, English text and original instrumental music">
+      <video poster="/videos/new-year-2027/padel-greeting-poster.jpg" controls playsinline preload="none" style="height:auto;max-height:calc(100dvh - 52px);object-fit:contain" aria-label="Cappuccino New Year greeting, 18 seconds, English text and original instrumental music">
       </video>
     </dialog>
   </section>`;
