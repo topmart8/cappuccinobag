@@ -234,17 +234,17 @@ function addHomePrioritySections(html) {
       <div class="cb-holiday-copy">
         <p class="cb-holiday-season">Cappuccino &nbsp; / &nbsp; New Year 2027</p>
         <h2 id="cb-holiday-title">Happy New Year<br><em>2027</em></h2>
-        <p>Wishing you a successful and inspiring 2027.</p>
-        <a class="cb-holiday-play" href="/videos/new-year-2027/craft.mp4" aria-haspopup="dialog"><span aria-hidden="true">▶</span> Watch the film <small>0:15</small></a>
+        <p>Thank you to our customers and partners. Wishing you health, happiness and continued success in 2027.</p>
+        <a class="cb-holiday-play" href="/videos/new-year-2027/padel-greeting.mp4" aria-haspopup="dialog"><span aria-hidden="true">▶</span> Watch with sound <small>0:18</small></a>
       </div>
       <div class="cb-holiday-frame">
-        <video muted loop playsinline preload="none" width="1920" height="1080" poster="/videos/new-year-2027/banner.webp" data-src="/videos/new-year-2027/banner.mp4" aria-label="Happy New Year 2027, with a PDB001 sample, paper prototype and sewing workshop"></video>
+        <video muted loop playsinline preload="none" width="960" height="540" poster="/videos/new-year-2027/padel-greeting-banner.jpg" data-src="/videos/new-year-2027/padel-greeting-banner.mp4" aria-label="Illustrative Padel court and fireworks for Cappuccino New Year 2027"></video>
         <button type="button" class="cb-holiday-toggle" hidden>Play preview</button>
       </div>
     </div>
     <dialog aria-label="Cappuccino New Year film">
       <form method="dialog"><button type="submit" aria-label="Close film" autofocus>Close &nbsp; &#215;</button></form>
-      <video poster="/videos/new-year-2027/craft.webp" controls playsinline preload="none" aria-label="Cappuccino New Year film, 15 seconds">
+      <video poster="/videos/new-year-2027/padel-greeting-poster.jpg" controls playsinline preload="none" width="720" height="1280" aria-label="Cappuccino New Year greeting, 18 seconds, English text and original instrumental music">
       </video>
     </dialog>
   </section>`;
@@ -603,6 +603,18 @@ export async function StaticSitePage({ params }) {
     : [];
   const collectionSchema = createCollectionSchema(slug);
   if (collectionSchema) jsonLdScripts.push(collectionSchema);
+  if (slug.length === 0) jsonLdScripts.push(JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name: "Happy New Year 2027 from Cappuccino",
+    description: "An original Padel-themed seasonal greeting with illustrative court and sports scenes, thanking customers and partners.",
+    thumbnailUrl: "https://www.cappuccinobag.com/videos/new-year-2027/padel-greeting-poster.jpg",
+    contentUrl: "https://www.cappuccinobag.com/videos/new-year-2027/padel-greeting.mp4",
+    uploadDate: "2026-12-31T23:40:00+08:00",
+    duration: "PT18S",
+    inLanguage: "en",
+    publisher: { "@id": "https://www.cappuccinobag.com/#organization" },
+  }));
   const inlineStyles = sourceHtml ? extractInlineStyles(sourceHtml) : [];
   const localStylesheets = sourceHtml ? extractLocalStylesheets(sourceHtml) : [];
 
